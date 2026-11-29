@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1B2660">
+<meta name="theme-color" content="#131B4A">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,26 +13,31 @@
 <title>GestFlot — Flotte DSN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --vert:#27368B; --vert-clair:#3A4CA8; --nuit:#1B2660;
-  --minium:#D9694F; --sable:#D2A24C;
-  --ciment:#EDEFF2; --ciment-fonce:#D8DCE8; --encre:#33394A; --encre-doux:#868DA3;
-  --craie:#fff; --filet:#DCE0E9; --filet-fonce:#C7CCDA;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace;
-  --r:10px; --nav-h:62px;
+  /* Nouveau style « route » : nuit pour les en-têtes, indigo pour les
+     actions, ambre pour ce qui arrive bientôt, signal pour l'urgent. */
+  --vert:#27368B; --vert-clair:#3A4CA8; --nuit:#131B4A;
+  --minium:#C93A22; --sable:#F2B233;
+  --ciment:#E6E9F0; --ciment-fonce:#D5DAE5; --encre:#2B3350; --encre-doux:#555E7A;
+  --craie:#fff; --filet:#D5DAE5; --filet-fonce:#B8C0D4;
+  /* Barlow est dessinée d'après les panneaux et les plaques ; la version
+     étroite porte les titres, les montants et les plaques. */
+  --cond:"Barlow Condensed","Barlow",system-ui,Arial,sans-serif;
+  --mono:"Barlow",system-ui,Arial,sans-serif;
+  --r:16px; --nav-h:64px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{
   background:var(--ciment);color:var(--encre);
-  font-family:"Archivo","Public Sans",system-ui,-apple-system,Roboto,Arial,sans-serif;
-  font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
+  font-family:"Barlow",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;
 }
-.num{font-family:"Archivo",system-ui,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:700}
-.im{font-family:var(--mono);letter-spacing:-.01em}
-h1,h2,h3{font-family:"Archivo",system-ui,Arial,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.12}
+.num{font-family:var(--cond);font-variant-numeric:tabular-nums;letter-spacing:0;font-weight:700}
+.im{font-family:var(--cond);font-weight:700;letter-spacing:.04em}
+h1,h2,h3{font-family:var(--cond);font-weight:700;letter-spacing:0;line-height:1.08}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 
@@ -40,26 +45,30 @@ button{cursor:pointer;border:0;background:none}
 
 /* ── Barre du haut : claire, un filet, l'accent chantier en pied ── */
 #topbar{
-  position:relative;position:sticky;top:0;z-index:40;background:var(--craie);color:var(--nuit);
-  padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));
-  display:flex;align-items:center;gap:10px;font-size:11.5px;
-  border-bottom:1px solid var(--filet);
+  position:relative;position:sticky;top:0;z-index:40;background:var(--nuit);color:#fff;
+  padding:11px 16px;padding-top:calc(11px + env(safe-area-inset-top));
+  display:flex;align-items:center;gap:10px;font-size:13px;
 }
+/* Le ruban de chantier, signature de la marque, sous la barre */
 #topbar::after{
-  content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;z-index:1;
-  background:repeating-linear-gradient(-45deg,var(--vert) 0 8px,var(--sable) 8px 16px);
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;z-index:1;
+  background:repeating-linear-gradient(-45deg,var(--sable) 0 9px,var(--nuit) 9px 18px);
 }
-#topbar .marque{font-family:"Archivo";font-weight:800;font-size:16px;letter-spacing:-.01em;color:var(--nuit)}
+/* Sur le tableau de bord, la nuit continue dans le bandeau d'accueil : le
+   ruban passe sous ce bandeau (voir .heros). */
+#topbar.sans-ruban::after{display:none}
+#topbar .logo-mono{color:#fff}
+#topbar .marque{font-family:var(--cond);font-weight:800;font-size:22px;letter-spacing:.02em;color:#fff}
 #topbar .solde-haut{display:none;align-items:baseline;gap:8px}
-#topbar .solde-haut b{font-family:"Archivo";font-size:17px;font-variant-numeric:tabular-nums;color:var(--vert)}
-#topbar .solde-haut span{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--encre-doux)}
-#topbar .cycle{margin-left:auto;display:flex;align-items:center;gap:7px;font-family:var(--mono);
-  font-size:10px;letter-spacing:.03em;color:var(--encre-doux)}
+#topbar .solde-haut b{font-family:var(--cond);font-size:22px;font-variant-numeric:tabular-nums;color:#fff}
+#topbar .solde-haut span{font-size:13px;color:#C9D0EA}
+#topbar .cycle{margin-left:auto;display:flex;align-items:center;gap:7px;
+  font-size:13px;color:#C9D0EA}
 #topbar .etat{display:flex;align-items:center;gap:6px;padding-left:11px;margin-left:11px;
-  border-left:1px solid var(--filet);flex:none}
+  border-left:1px solid rgba(255,255,255,.22);flex:none;color:#C9D0EA}
 #topbar .etat .lbl{font-style:normal}
 .pastille{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
-#main{flex:1;padding:14px 14px calc(var(--nav-h) + 26px + env(safe-area-inset-bottom));
+#main{flex:1;padding:20px 12px calc(var(--nav-h) + 26px + env(safe-area-inset-bottom));
   max-width:1120px;width:100%;margin:0 auto;container-type:inline-size}
 
 /* La mise en page suit la place disponible, pas la taille de l'appareil. */
@@ -76,20 +85,25 @@ button{cursor:pointer;border:0;background:none}
 
 /* ── Navigation : icônes déjà monochromes, étiquettes en mono ── */
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--craie);
-  border-top:1px solid var(--filet);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-#nav button{flex:1;padding:7px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
-  font-family:var(--mono);font-size:8.5px;letter-spacing:.03em;text-transform:uppercase;
-  color:var(--encre-doux);font-weight:500;white-space:nowrap;
-  border-top:2px solid transparent;margin-top:-1px}
-#nav button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  box-shadow:0 -6px 16px rgba(19,27,74,.10);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+#nav button{flex:1;min-height:var(--nav-h);padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:12.5px;color:var(--encre-doux);font-weight:500;white-space:nowrap;
+  border-top:3px solid transparent}
+#nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #nav button.on{color:var(--vert);border-top-color:var(--vert);font-weight:700}
 #nav .logo-nav{display:none}
+/* Sur téléphone : 4 onglets + « Plus » ; les autres vues passent dans Plus. */
+#nav button.secondaire{display:none}
+.plus-liste{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plus-liste button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px;
+  border-radius:14px;background:var(--ciment);color:var(--nuit);font-weight:600;font-size:15.5px}
+.plus-liste button.on{background:var(--vert);color:#fff}
+.plus-liste svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
 /* ── Cartes, lignes : plates, un filet, jamais d'ombre ── */
-.carte{background:var(--craie);border:1px solid var(--filet);border-radius:var(--r);padding:15px;margin-bottom:13px}
-.titre-sec{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--encre-doux);margin:22px 0 9px;padding-bottom:7px;
-  border-bottom:1.5px solid var(--vert)}
+.carte{background:var(--craie);border:0;border-radius:var(--r);padding:16px;margin-bottom:14px}
+.titre-sec{font-family:var(--cond);font-size:24px;font-weight:700;line-height:1.1;
+  color:var(--nuit);margin:26px 2px 10px}
 .titre-sec:first-child{margin-top:0}
 .ligne{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--ciment-fonce)}
 .ligne>div:last-child{flex:none;text-align:right}
@@ -97,55 +111,60 @@ button{cursor:pointer;border:0;background:none}
 .ligne:last-child{border-bottom:0}
 .lib{min-width:0}
 .lib b{display:block;font-weight:600;color:var(--nuit)}
-.lib small{color:var(--encre-doux);font-size:12.5px}
-.mt{color:var(--encre-doux);font-size:12.5px}
+.lib small{color:var(--encre-doux);font-size:14px}
+.lib>.plaque~small{display:block;margin-top:4px}
+.mt{color:var(--encre-doux);font-size:14px}
 .vide{text-align:center;color:var(--encre-doux);padding:26px 12px;font-size:14px}
 .vide b{display:block;color:var(--encre);font-weight:600;margin-bottom:4px}
 
 /* Sous-groupe à l'intérieur d'une carte — sépare sans multiplier les cadres */
-.grp{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+.grp{font-size:14px;font-weight:600;
   color:var(--encre-doux);padding:16px 0 6px;display:flex;justify-content:space-between;align-items:baseline}
 .grp:first-child{padding-top:0}
 .grp b{font-weight:700;color:var(--nuit)}
 
 /* ── Bouton, entrées : angles nets, un filet, pas de relief ── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:8px;
-  font-weight:700;font-size:14.5px;background:var(--vert);color:#fff;width:100%;text-align:center;
-  border:1px solid var(--vert)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 18px;border-radius:12px;
+  font-weight:600;font-size:16.5px;background:var(--vert);color:#fff;width:100%;text-align:center;
+  border:2px solid var(--vert)}
 .btn:active{background:var(--nuit);border-color:var(--nuit)}
-.btn.sec{background:var(--craie);color:var(--nuit);border:1px solid var(--filet-fonce)}
+.btn.sec{background:var(--craie);color:var(--vert);border:2px solid var(--vert)}
 .btn.sec:active{background:var(--ciment)}
-.btn.danger{background:var(--craie);color:var(--minium);border:1px solid var(--minium)}
-.btn.danger:active{background:#FBF0ED}
-.btn.mini{width:auto;padding:8px 13px;font-size:13px;border-radius:7px}
+.btn.danger{background:var(--craie);color:var(--minium);border:2px solid var(--minium)}
+.btn.danger:active{background:#FBEDEA}
+.btn.mini{width:auto;min-height:40px;padding:8px 14px;font-size:14.5px;border-radius:10px}
+/* Action destructive : un lien discret, jamais au niveau des actions principales */
+.lien-danger{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px auto 0;min-height:44px;
+  padding:0 12px;color:var(--minium);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.lien-danger svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .btn[disabled]{opacity:.45;pointer-events:none}
 .duo{display:flex;gap:9px}
 .duo .btn{flex:1}
 
 label.ch{display:block;margin-bottom:11px}
-label.ch>span{display:block;font-family:var(--mono);font-size:10.5px;font-weight:500;
-  letter-spacing:.05em;text-transform:uppercase;color:var(--encre-doux);margin-bottom:5px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--filet-fonce);border-radius:8px;
+label.ch>span{display:block;font-size:14px;font-weight:600;color:var(--encre);margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid var(--filet-fonce);border-radius:10px;
   background:var(--craie);font-size:16px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--vert);outline-offset:1px;border-color:var(--vert)}
-input[type=number]{font-family:"Archivo";font-variant-numeric:tabular-nums}
+input[type=number]{font-family:var(--cond);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
 .rang{display:flex;gap:9px}
 .rang>*{flex:1;min-width:0}
-.segm{display:flex;border-radius:8px;overflow:hidden;background:var(--craie);border:1px solid var(--filet-fonce)}
-.segm button{flex:1;padding:11px 6px;font-size:13.5px;font-weight:600;color:var(--encre-doux);background:transparent}
-.segm button+button{border-left:1px solid var(--filet-fonce)}
+.segm{display:flex;border-radius:11px;overflow:hidden;background:var(--craie);border:1.5px solid var(--filet-fonce)}
+.segm button{flex:1;min-height:44px;padding:10px 6px;font-size:15px;font-weight:600;color:var(--encre);background:transparent;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+.segm button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.segm button+button{border-left:1.5px solid var(--filet-fonce)}
 .segm button.on{background:var(--vert);color:#fff}
 .segm.ocre button.on{background:var(--sable);color:#2C2205}
 
 /* ── Preuves jointes (photo/audio/vidéo) : icône + légende ── */
 .btn-ic{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1;
-  padding:13px 4px 11px;border:1px solid var(--filet-fonce);border-radius:8px;
+  padding:13px 4px 11px;border:1.5px solid var(--filet-fonce);border-radius:12px;
   background:var(--craie);color:var(--nuit)}
 .btn-ic:active{background:var(--ciment)}
 .btn-ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;
   stroke-linecap:round;stroke-linejoin:round}
-.btn-ic span{font-family:var(--mono);font-size:9px;letter-spacing:.05em;
-  text-transform:uppercase;color:var(--encre-doux)}
+.btn-ic span{font-size:13px;font-weight:500;color:var(--encre)}
 
 /* ── Barre d'enregistrement audio, à la manière de WhatsApp ── */
 .rec-bar{display:flex;align-items:center;gap:10px;padding:10px 12px;
@@ -153,7 +172,7 @@ input[type=number]{font-family:"Archivo";font-variant-numeric:tabular-nums}
 .rec-dot{width:9px;height:9px;border-radius:50%;background:var(--minium);flex:none;
   animation:rec-pulse 1.1s ease-in-out infinite}
 @keyframes rec-pulse{0%,100%{opacity:1}50%{opacity:.25}}
-.rec-time{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--minium);
+.rec-time{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--minium);
   flex:none;min-width:32px}
 .rec-wave{flex:1;display:flex;align-items:center;justify-content:space-between;
   gap:2px;height:24px;overflow:hidden}
@@ -169,54 +188,73 @@ input[type=number]{font-family:"Archivo";font-variant-numeric:tabular-nums}
 .bulle-msg{max-width:80%;margin-bottom:11px;clear:both}
 .bulle-msg.moi{float:right;text-align:right}
 .bulle-msg:not(.moi){float:left;text-align:left}
-.bulle-aut{font-family:var(--mono);font-size:9px;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--encre-doux);margin-bottom:3px}
+.bulle-aut{font-size:12.5px;font-weight:600;color:var(--encre-doux);margin-bottom:3px}
 .bulle-corps{display:inline-block;text-align:left;background:var(--ciment);color:var(--encre);
   border-radius:12px 12px 12px 3px;padding:8px 11px;font-size:13.5px;line-height:1.4;
   max-width:100%;word-wrap:break-word;white-space:pre-wrap}
 .bulle-msg.moi .bulle-corps{background:var(--vert);color:#fff;border-radius:12px 12px 3px 12px}
-.bulle-heure{font-family:var(--mono);font-size:9px;color:var(--encre-doux);margin-top:3px}
+.bulle-heure{font-size:12px;color:var(--encre-doux);margin-top:3px}
 
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--encre-doux);
-  padding:0 8px 7px 0;font-weight:500;border-bottom:1.5px solid var(--vert)}
-td{padding:9px 8px 9px 0;border-bottom:1px solid var(--ciment);vertical-align:top}
-th.n,td.n{text-align:right;padding-right:0}
-td.n{font-family:"Archivo";font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+/* Un vrai espace entre les colonnes : sur téléphone, deux chiffres
+   voisins ne doivent jamais se coller (« 0 » + « 1 » lu « 01 »). */
+th{text-align:left;font-size:13px;color:var(--encre-doux);white-space:nowrap;
+  padding:0 16px 8px 0;font-weight:600;border-bottom:1.5px solid var(--nuit)}
+td{padding:10px 16px 10px 0;border-bottom:1px solid var(--ciment);vertical-align:top}
+th.n,td.n{text-align:right}
+th:last-child,td:last-child{padding-right:0}
+td.n{font-family:var(--cond);font-size:16.5px;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px}
 
+/* ── Tableaux larges sur téléphone : la plaque reste fixe à gauche
+   pendant qu'on fait glisser les chiffres. ── */
+.scroll-x.scroll-fixe{margin:0 -16px;padding:0}
+.tab-fixe th:first-child,.tab-fixe td:first-child{position:sticky;left:0;z-index:1;background:var(--craie);
+  padding-left:16px;box-shadow:8px 0 10px -8px rgba(19,27,74,.35)}
+.tab-fixe th:last-child,.tab-fixe td:last-child{padding-right:16px}
+.tab-fixe th.net,.tab-fixe td.net{background:#EEF0FA;padding-left:12px}
+.tab-fixe td:first-child small{display:block;margin-top:3px}
+.tab-fixe td .plaque{margin-top:1px}
+.glisser{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--encre-doux)}
+.glisser .ic{width:19px;height:19px;color:var(--vert)}
+@media(min-width:900px){
+  .scroll-x.scroll-fixe{margin:0;padding:0}
+  .tab-fixe th:first-child,.tab-fixe td:first-child{box-shadow:none;padding-left:0}
+  .glisser{display:none}
+}
+
 /* ── Étiquettes : contour fin, pas de pastille pleine ── */
-.tag{display:inline-block;padding:2px 8px;border-radius:5px;font-family:var(--mono);
-  font-size:9.5px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;
+  font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;
   vertical-align:middle;border:1px solid}
-.t-rouge{background:#FBF0ED;color:var(--minium);border-color:var(--minium)}
-.t-ocre{background:#FAF0DC;color:#8A6720;border-color:var(--sable)}
-.t-vert{background:var(--craie);color:var(--vert);border-color:var(--filet-fonce)}
+.tag::first-letter{text-transform:uppercase}
+.t-rouge{background:#FBEDEA;color:#A8301B;border-color:#E7A99C}
+.t-ocre{background:#FDF1D6;color:#7A5300;border-color:var(--sable)}
+.t-vert{background:#EEF0FA;color:var(--vert);border-color:#C9CFEA}
 .t-gris{background:var(--ciment);color:var(--encre-doux);border-color:var(--filet)}
 
 /* ── Rapports : pannes de la période, camion par camion ── */
 .pn-resume{display:flex;flex-wrap:wrap;gap:4px 16px;padding-bottom:10px;margin-bottom:2px;
-  border-bottom:1px solid var(--filet);font-family:var(--mono);font-size:11px;color:var(--encre)}
+  border-bottom:1px solid var(--filet);font-family:var(--mono);font-size:14px;color:var(--encre)}
 .pn-resume b{color:var(--nuit)}
-.pn-revient{margin:8px 0 0;font-family:var(--mono);font-size:11px;color:var(--encre)}
+.pn-revient{margin:8px 0 0;font-family:var(--mono);font-size:14px;color:var(--encre)}
 .pn-revient b{color:var(--nuit)}
 .pn-camion{padding:9px 0 8px;border-bottom:1px solid var(--ciment)}
 .pn-tete{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
-.pn-tete b{font-family:var(--mono);font-size:12.5px;color:var(--nuit)}
-.pn-tete span{font-family:var(--mono);font-size:10.5px;color:var(--encre-doux);white-space:nowrap}
+.pn-tete b{font-family:var(--mono);font-size:15.5px;color:var(--nuit)}
+.pn-tete span{font-family:var(--mono);font-size:13.5px;color:var(--encre-doux);white-space:nowrap}
 .pn-ligne{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;
   flex-wrap:wrap;padding:5px 0 0 12px}
 .pn-quoi{font-size:13px;color:var(--encre);min-width:0}
 .pn-etat{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.pn-etat small{font-family:var(--mono);font-size:10px;color:var(--encre-doux)}
+.pn-etat small{font-family:var(--mono);font-size:13px;color:var(--encre-doux)}
 .pn-mois{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;padding:8px 0;
   border-bottom:1px solid var(--ciment)}
-.pn-mois b{flex:0 0 88px;font-family:var(--mono);font-size:12px;color:var(--nuit)}
+.pn-mois b{flex:0 0 88px;font-family:var(--mono);font-size:15px;color:var(--nuit)}
 .pn-mois .pn-quoi{flex:1 1 220px}
-.pn-dur{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--encre-doux);white-space:nowrap}
-.pn-note{margin:10px 0 0;font-size:11px}
-td.pn-col{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+.pn-dur{margin-left:auto;font-family:var(--mono);font-size:13.5px;color:var(--encre-doux);white-space:nowrap}
+.pn-note{margin:10px 0 0;font-size:13.5px}
+td.pn-col{font-family:var(--mono);font-size:14.5px;white-space:nowrap}
 /* Tableau annuel : les colonnes de chiffres ne sont pas les dernières,
    il leur faut une marge à droite (th.n/td.n l'enlèvent par défaut). */
 .pn-annee{margin-top:8px}
@@ -224,60 +262,62 @@ td.pn-col{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
 /* Minium foncé : lisible en petit, même imprimé. */
 .pn-resume b.pn-rouge,.pn-tete span.pn-rouge,.pn-dur.pn-rouge,td.pn-rouge{color:#B8503A;font-weight:700}
 
-#modale{position:fixed;inset:0;z-index:80;background:rgba(20,23,26,.5);display:none;align-items:flex-end;justify-content:center}
+#modale{position:fixed;inset:0;z-index:80;background:rgba(8,11,32,.62);display:none;align-items:flex-end;justify-content:center}
 #modale.on{display:flex}
 #modale-in{background:var(--craie);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;
-  border-radius:16px 16px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom));
-  border-top:1px solid var(--filet);box-shadow:0 -6px 20px rgba(27,38,96,.1)}
-#modale-in h2{font-size:18px;margin-bottom:14px;color:var(--nuit)}
-.poignee{width:38px;height:4px;background:var(--filet-fonce);border-radius:2px;margin:0 auto 13px}
+  border-radius:22px 22px 0 0;padding:12px 18px calc(22px + env(safe-area-inset-bottom));
+  box-shadow:0 -6px 20px rgba(19,27,74,.12)}
+#modale-in h2{font-size:28px;margin-bottom:14px;color:var(--nuit)}
+.poignee{width:44px;height:5px;background:#C9CFDD;border-radius:3px;margin:0 auto 14px}
 
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 16px);z-index:90;
-  background:var(--nuit);color:#fff;padding:11px 17px;border-radius:8px;font-size:14px;font-weight:500;
+  background:var(--nuit);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;font-weight:500;
   opacity:0;pointer-events:none;transition:opacity .25s;max-width:88vw;text-align:center}
 #toast.on{opacity:1}
 
-/* ── Onglets : soulignement, pas de pilule ── */
-.onglets{display:flex;gap:20px;margin-bottom:13px;overflow-x:auto;border-bottom:1px solid var(--filet)}
-.onglets button{padding:8px 0;font-family:var(--mono);font-size:11px;font-weight:500;
-  letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;color:var(--encre-doux);
-  border-bottom:2px solid transparent;margin-bottom:-1px}
-.onglets button.on{color:var(--vert);border-bottom-color:var(--vert);font-weight:700}
+/* ── Onglets : des pastilles ── */
+.onglets{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.onglets button{min-height:42px;padding:0 17px;border-radius:21px;font-size:15.5px;font-weight:500;
+  white-space:nowrap;color:var(--encre);background:var(--craie);border:1.5px solid var(--filet-fonce)}
+.onglets button.on{color:#fff;background:var(--nuit);border-color:var(--nuit);font-weight:600}
 
 .medias{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .medias a{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:6px;
   background:var(--ciment);font-size:12px;font-weight:600;color:var(--encre);text-decoration:none}
-.lien-copie{font-family:var(--mono);font-size:11px;word-break:break-all;background:var(--ciment);
+.lien-copie{font-family:var(--mono);font-size:13px;word-break:break-all;background:var(--ciment);
   padding:9px 10px;border-radius:6px;margin:7px 0;color:var(--encre-doux)}
 
-.alerte{border-radius:8px;padding:11px 13px;margin-bottom:12px;font-size:13.5px}
+.alerte{border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
 .alerte b{display:block;margin-bottom:2px;color:var(--nuit)}
-.a-rouge{background:#FBF0ED;color:#8A4531;border-left:3px solid var(--minium)}
-.a-ocre{background:#FAF0DC;color:#6B4B12;border-left:3px solid var(--sable)}
-.a-verte{background:#E9EDFB;color:#1B2660;border-left:3px solid var(--vert)}
+.a-rouge{background:#FBEDEA;color:#7E2A1B}
+.a-ocre{background:#FDF1D6;color:#5C4000}
+.a-verte{background:#EEF0FA;color:var(--nuit)}
 
 /* ── Accueil ── */
 #accueil{max-width:420px;margin:0 auto;padding:0 18px 34px}
-#accueil .hazard{height:4px;margin:0 -18px 32px;
-  background:repeating-linear-gradient(-45deg,var(--vert) 0 8px,var(--sable) 8px 16px)}
-#accueil .marque-g{font-family:"Archivo";font-weight:800;font-size:27px;letter-spacing:-.02em;
+#accueil .hazard{height:8px;margin:0 -18px 32px;
+  background:repeating-linear-gradient(-45deg,var(--sable) 0 10px,var(--nuit) 10px 20px)}
+#accueil .marque-g{font-family:var(--cond);font-weight:800;font-size:32px;letter-spacing:.01em;
   color:var(--nuit);text-align:center;margin-bottom:6px}
 #accueil .sous{text-align:center;color:var(--encre-doux);font-size:13.5px;margin-bottom:22px}
 
 @media(min-width:900px){
   #app{flex-direction:row;background:linear-gradient(to right,var(--craie) 0 212px,var(--ciment) 212px)}
   #nav{position:sticky;top:0;bottom:auto;height:100vh;width:212px;flex:none;flex-direction:column;
-    border-top:0;border-right:1px solid var(--filet);padding:14px 10px;gap:2px}
-  #nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:11px;padding:10px 12px;
-    font-size:12.5px;border-top:0;border-left:3px solid transparent;border-radius:6px;margin-top:0}
+    box-shadow:none;border-right:1px solid var(--filet);padding:14px 10px;gap:2px}
+  #nav button{flex:none;min-height:46px;flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 12px;
+    font-size:15.5px;border-top:0;border-left:3px solid transparent;border-radius:8px}
   #nav button.on{border-left-color:var(--vert);background:var(--ciment)}
+  /* Sur ordinateur toutes les vues tiennent dans la barre : pas de « Plus » */
+  #nav button.secondaire{display:flex}
+  #nav button.nav-plus{display:none}
   #nav .logo-nav{display:flex;align-items:center;gap:10px;padding:8px 12px 20px;
-    font-family:"Archivo";font-weight:800;font-size:18px;letter-spacing:-.015em;color:var(--vert)}
+    font-family:var(--cond);font-weight:800;font-size:24px;letter-spacing:.01em;color:var(--vert)}
   #zone{flex:1;min-width:0;display:flex;flex-direction:column}
-  #topbar{padding:12px 26px}
+  #topbar{padding:12px 30px}
   #topbar .marque{display:none}
   #topbar .solde-haut{display:flex}
-  #main{padding:22px 30px 60px;max-width:none}
+  #main{padding:26px 30px 60px;max-width:none}
   .scroll-x{margin:0;padding:0}
   .btn{width:auto;min-width:170px}
   .grille2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
@@ -304,6 +344,8 @@ td.pn-col{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
 
   /* ── Tableaux : lisibilite avant tout ── */
   .scroll-x{overflow:visible;margin:0;padding:0}
+  .tab-fixe th:first-child,.tab-fixe td:first-child{position:static;box-shadow:none;padding-left:5pt}
+  .tab-fixe td.net{background:none}
   table{ width:100%; border-collapse:collapse; font-size:8.8pt; }
   thead{ display:table-header-group; }   /* l'en-tete se repete a chaque page */
   tr{ break-inside:avoid; page-break-inside:avoid; }
@@ -339,48 +381,220 @@ td.pn-col{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
 .logo-fond{position:absolute;right:-15%;top:-28%;height:176%;color:#fff;opacity:.11;pointer-events:none}
 .logo-accueil{height:88px;width:auto;margin:0 auto 18px;color:var(--vert);display:block}
 
-/* ── Tableau de bord : tâches et flotte, à plat, identité DSN ── */
-.bord-tache{padding:12px 0 11px;border-bottom:1px solid var(--ciment-fonce);
-  display:flex;gap:12px;cursor:pointer}
-.bord-tache:last-child{border-bottom:0}
-.bord-tache-num{font-family:var(--mono);font-size:10px;font-weight:700;
-  color:var(--encre-doux);min-width:16px;padding-top:2px;flex:none}
-.bord-tache-txt{min-width:0}
-.bord-tache-txt b{display:block;font-family:"Archivo";font-size:14px;font-weight:600;
-  line-height:1.32;letter-spacing:-.1px;color:var(--nuit)}
-.bord-tache-txt small{display:block;font-family:var(--mono);font-size:10px;
-  color:var(--encre-doux);margin-top:4px;line-height:1.5;white-space:pre-line}
-/* Une seule tâche porte la couleur : la plus urgente du jour, si vraiment bloquante */
-.bord-tache.premier{background:var(--ciment);margin:0 -15px 0;padding:12px 15px 11px;
-  border-left:3px solid var(--minium);border-bottom:1px solid var(--ciment-fonce)}
-.bord-tache.premier .bord-tache-num{color:var(--minium)}
-.bord-tache.premier .bord-tache-txt b{font-size:15px;font-weight:700}
-.bord-tache.j .bord-tache-num{color:#8A6720}
-.bord-tache.v .bord-tache-num{color:var(--vert)}
-.bord-tache-plus{font-family:var(--mono);font-size:10.5px;color:var(--encre-doux);
-  padding:10px 2px 0;font-style:italic}
+/* ── Plaques d'immatriculation : chaque camion se reconnaît à sa plaque.
+   Bande bleue ; bande jaune quand le camion est au garage. ── */
+.plaque{display:inline-flex;align-items:stretch;height:26px;border:1.5px solid var(--nuit);border-radius:6px;
+  overflow:hidden;background:#fff;vertical-align:middle;flex:none;max-width:100%}
+.plaque::before{content:"";width:6px;flex:none;background:var(--vert)}
+.plaque.garage::before{background:var(--sable)}
+.plaque>span{display:flex;align-items:center;padding:0 7px;font-family:var(--cond);font-weight:700;font-size:15.5px;
+  letter-spacing:.05em;color:var(--nuit);white-space:nowrap;line-height:1;overflow:hidden;text-overflow:ellipsis}
+.plaque.petite{height:22px;border-radius:5px}
+.plaque.petite::before{width:5px}
+.plaque.petite>span{font-size:13.5px;padding:0 5px}
+.plaque.grande{height:34px;border-width:2px;border-radius:7px}
+.plaque.grande::before{width:9px}
+.plaque.grande>span{font-size:20px;padding:0 10px}
 
-.bord-flotte{display:grid;grid-template-columns:1fr;gap:0;padding-top:4px}
-@container (min-width:520px){ .bord-flotte{grid-template-columns:1fr 1fr;column-gap:20px} }
-.bord-camion{padding:10px 0;border-bottom:1px solid var(--ciment-fonce);display:flex;
-  align-items:center;gap:10px;cursor:pointer}
-.bord-camion:last-child{border-bottom:0}
-.bord-camion-ic{width:7px;height:7px;border-radius:50%;flex:none;background:var(--filet-fonce)}
-.bord-camion-ic.m{background:var(--minium)}
-.bord-camion-ic.s{background:var(--sable)}
-.bord-camion-info{min-width:0;flex:1}
-.bord-camion-nom{font-family:var(--mono);font-size:12.5px;font-weight:700;
-  letter-spacing:-.01em;color:var(--nuit)}
-.bord-camion-etat{font-size:11.5px;color:var(--encre-doux);margin-top:1px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bord-camion-etat.r{color:var(--minium)}
-.bord-camion-etat.o{color:#8A6720}
+/* ── Panneaux : la forme dit l'urgence. Triangle rouge = urgent,
+   losange jaune = bientôt, carré bleu = à faire. ── */
+.signe{width:32px;height:32px;flex:none}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-.bord-btn{border-radius:8px;padding:14px 8px;font-family:var(--mono);font-size:11px;
-  font-weight:500;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;border:1px solid}
-.bord-btn.primary{background:var(--vert);color:#fff;border-color:var(--vert)}
-.bord-btn.sec{background:var(--craie);color:var(--nuit);border-color:var(--filet-fonce)}
-.bord-btn.full{grid-column:1/-1;background:var(--craie);color:var(--minium);border-color:var(--minium)}
+/* ── Tableau de bord : la caisse dans le bandeau de nuit, puis ce qu'il
+   faut traiter, puis l'argent, puis la flotte. Le même écran pour l'admin
+   et la direction ; les boutons d'action n'apparaissent que pour l'admin. ── */
+.dir{display:flex;flex-direction:column;gap:16px}
+.heros{position:relative;margin:-20px -12px 0;padding:18px 16px 22px;background:var(--nuit);color:#fff}
+.heros::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;
+  background:repeating-linear-gradient(-45deg,var(--sable) 0 10px,var(--nuit) 10px 20px)}
+/* Sur ordinateur, le bandeau suit les marges plus larges de la page. */
+@media(min-width:900px){ .heros{margin:-26px -30px 0;padding:24px 30px 28px} }
+.heros-date{font-size:15px;color:#C9D0EA}
+.heros-titre{margin:0;font-size:44px;color:#fff;overflow-wrap:anywhere}
+.heros-lbl{margin-top:16px;font-size:15px;color:#C9D0EA}
+.heros-val{font-family:var(--cond);font-weight:700;font-size:54px;line-height:1;font-variant-numeric:tabular-nums}
+.heros-sub{margin-top:6px;font-size:15px;color:#DDE2F3;line-height:1.4}
+.heros-sub b{color:var(--sable);font-weight:700}
+.heros-sub b.neg{color:#FF9F8A}
+.heros-seuil{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:12px;background:var(--minium);
+  color:#fff;font-weight:600;font-size:14px}
+.heros-stats{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;padding-top:14px;border-top:1px solid #333D72}
+.heros-stats>*{display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:#fff;min-height:44px;min-width:0}
+.heros-stats>*+*{border-left:1px solid #333D72;padding-left:16px}
+.heros-stats b{font-family:var(--cond);font-weight:700;font-size:30px;line-height:1.1}
+.heros-stats b small{font-size:20px;color:#9AA3C9}
+.heros-stats span{font-size:14px;color:#C9D0EA}
+.heros-note{margin-top:10px;font-size:14px;color:#C9D0EA;line-height:1.45}
+.heros-note b{color:#fff}
+.heros-collecte{margin-top:16px;width:100%;min-height:52px;border-radius:12px;background:var(--sable);color:var(--nuit);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;font-weight:700;font-size:16px;text-align:left}
+
+.dir-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.tuile{min-height:84px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  font-weight:600;font-size:14.5px;line-height:1.15;background:var(--craie);color:var(--nuit);border:1.5px solid var(--filet);
+  padding:8px 4px;text-align:center}
+.tuile.primaire{background:var(--vert);color:#fff;border-color:var(--vert)}
+.tuile .ic{width:24px;height:24px}
+
+.dir-duo{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.dir-bloc{background:var(--craie);border-radius:var(--r);padding:16px;min-width:0}
+.dir-duo .attention{flex:3 1 340px}
+.dir-duo .argent{flex:2 1 320px}
+.dir-bloc-tete{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.dir-bloc-tete h2{margin:0;font-size:26px;color:var(--nuit)}
+.dir-bloc-tete b{font-family:var(--cond);font-size:22px;font-weight:700;color:var(--nuit)}
+.compteur{min-width:30px;height:26px;padding:0 9px;border-radius:13px;background:var(--minium);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.compteur.calme{background:var(--ciment);color:var(--encre-doux)}
+
+.tache{display:flex;gap:12px;width:100%;padding:14px 0;border-top:1px solid var(--ciment);text-align:left;
+  color:var(--nuit);align-items:flex-start}
+.tache-txt{flex:1;min-width:0}
+.tache-txt b{display:block;font-weight:600;font-size:16.5px;line-height:1.25}
+.tache-txt small{display:block;margin-top:4px;font-size:14px;color:var(--encre-doux);line-height:1.6;white-space:pre-line}
+.tache-txt small .plaque{margin:1px 0}
+.tache>.ic{width:20px;height:20px;margin-top:6px;color:#8890AA}
+.btn-voir{width:100%;min-height:48px;margin-top:6px;border:2px solid var(--vert);border-radius:12px;
+  background:var(--craie);color:var(--vert);font-weight:600;font-size:16px}
+
+.dir-repart{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--ciment);margin-top:6px}
+.dir-repart i{display:block;height:100%}
+.dir-legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 4px;font-size:14px;color:var(--encre-doux)}
+.dir-legende span{display:flex;align-items:center;gap:6px}
+.dir-legende i{width:10px;height:10px;border-radius:3px;flex:none}
+.dir-sous{font-size:14px;color:var(--encre-doux);padding:12px 0 2px}
+.depense{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border-top:1px solid var(--ciment);
+  text-align:left;color:var(--nuit)}
+.depense-ic{width:40px;height:40px;border-radius:11px;background:#EDEFF7;color:var(--vert);
+  display:flex;align-items:center;justify-content:center;flex:none}
+.depense-ic .ic{width:20px;height:20px}
+.depense-lib{flex:1;min-width:0}
+.depense-lib b{display:block;font-weight:600;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.depense-lib small{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:3px;font-size:13.5px;color:var(--encre-doux)}
+.depense-val{font-family:var(--cond);font-weight:700;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.depense-val.plus{color:var(--vert)}
+.lien-bloc{display:block;width:100%;text-align:center;padding:12px 0 2px;font-size:15px;font-weight:600;color:var(--vert)}
+
+.dir-segments{display:flex;gap:3px;margin:8px 0 4px}
+.dir-segments i{flex:1;height:10px;border-radius:3px;background:var(--vert)}
+.dir-segments i.immo{background:var(--sable)}
+.dir-segments i.perd{background:var(--minium)}
+.dir-segments i.attente{background:var(--filet-fonce)}
+.dir-val{font-family:var(--cond);font-weight:700;font-size:34px;line-height:1.1;color:var(--nuit);font-variant-numeric:tabular-nums}
+.dir-sub{font-size:14px;color:var(--encre-doux);line-height:1.45}
+.dir-carte.clic,.dir-bloc.clic{cursor:pointer}
+
+.bord-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding-top:8px}
+.bord-vig{border:1.5px solid var(--ciment-fonce);border-radius:12px;padding:10px 10px 9px;text-align:left;
+  background:var(--craie);color:var(--nuit);min-width:0}
+.bord-vig-et{display:block;margin-top:5px;font-size:13.5px;color:var(--encre-doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bord-vig-et.r{color:#A8301B;font-weight:600}
+.bord-vig-et.o{color:#7A5300;font-weight:600}
+@container (min-width:760px){
+  .heros-titre{font-size:52px}
+  .dir-actions{grid-template-columns:repeat(4,minmax(0,180px))}
+}
+
+/* ── Collecte : deux lignes par camion, les encaissés repliés ── */
+.ic-g{transform:scaleX(-1)}
+.semaine-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.semaine-nav button{width:44px;height:44px;border:1.5px solid #4A558F;border-radius:12px;color:#fff;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.semaine-nav div{text-align:center;min-width:0}
+.semaine-nav b{display:block;font-family:var(--cond);font-weight:700;font-size:24px;line-height:1.1}
+.semaine-nav span{font-size:14px;color:#C9D0EA}
+.col-segments{display:flex;gap:3px;margin-top:16px}
+.col-segments i{flex:1;height:10px;border-radius:3px;background:#3A447A}
+.col-segments i.ok{background:var(--sable)}
+.col-progres{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;font-size:14px;color:#DDE2F3}
+.col-progres b{font-family:var(--cond);font-size:20px;color:#fff;white-space:nowrap}
+.col-autre{margin-top:22px}
+.col-replie{background:var(--craie);border-radius:14px;margin-bottom:14px}
+.col-replie>summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;font-weight:600;font-size:16px;
+  color:var(--nuit);cursor:pointer;list-style:none}
+.col-replie>summary::-webkit-details-marker{display:none}
+.col-replie>summary>.ic{color:var(--vert)}
+.col-replie .rond{width:30px;height:30px;border-radius:15px;background:var(--vert);color:#fff;
+  display:flex;align-items:center;justify-content:center;flex:none}
+.col-replie .rond .ic{width:17px;height:17px;stroke-width:2.8}
+.col-replie .voir{margin-left:auto;color:var(--vert);font-size:15px}
+.col-replie .v-fermer,.col-replie[open] .v-ouvrir{display:none}
+.col-replie[open] .v-fermer{display:inline}
+.col-replie-corps{padding:0 14px 10px}
+.col-titre{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:4px 4px 10px}
+.col-titre h2{margin:0;font-size:24px;color:var(--nuit)}
+.col-titre span{font-size:14px;color:var(--encre-doux);text-align:right}
+.col-liste{background:var(--craie);border-radius:16px;overflow:hidden;margin-bottom:16px}
+.col-ligne{padding:14px;border-bottom:1px solid var(--ciment)}
+.col-ligne:last-child{border-bottom:0}
+.col-ligne.erreur{background:#FDF3F1}
+.col-haut{display:flex;align-items:center;gap:10px}
+.col-qui{flex:1;min-width:0}
+.col-qui small{display:block;margin-top:3px;font-size:14px;color:var(--encre-doux);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.col-haut .c-montant{flex:none;width:150px;height:48px;text-align:right;font-size:23px}
+.col-bas{display:flex;gap:8px;margin-top:10px}
+.col-bas .segm{flex:none}
+.col-bas .segm button{padding:0 9px;gap:5px;font-size:14px}
+.col-km{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:44px;padding:0 10px;
+  border:1.5px solid var(--filet-fonce);border-radius:11px;background:#fff;color:var(--encre-doux)}
+.col-km:focus-within{outline:2px solid var(--vert);outline-offset:1px;border-color:var(--vert)}
+.col-km .ic{width:17px;height:17px}
+.col-km input{flex:1;min-width:0;border:0;padding:0;height:100%;background:none;text-align:right;font-size:17px;border-radius:0}
+.col-km input:focus{outline:0}
+.col-km input::placeholder{font-family:"Barlow",sans-serif;font-size:12.5px;font-weight:400;color:#6B7390}
+.col-km.erreur{border-color:var(--minium);color:var(--minium)}
+.col-km.erreur input{color:#A8301B}
+.col-aide{display:none;margin-top:8px;font-size:13.5px;font-weight:600;color:#A8301B;text-align:right}
+.col-aide.on{display:block}
+.col-fait{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;border-top:1px solid var(--ciment);
+  text-align:left;color:var(--nuit)}
+.col-fait-qui{flex:1;min-width:0;font-size:14px;color:var(--encre-doux)}
+.col-fait-qui small{display:block;color:var(--vert)}
+.col-fait-val{font-family:var(--cond);font-weight:700;font-size:19px;white-space:nowrap}
+.col-pied{position:sticky;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 8px);z-index:5;display:flex;
+  align-items:center;gap:14px;background:var(--craie);border-radius:16px;padding:12px 14px;box-shadow:0 6px 20px rgba(19,27,74,.18)}
+.col-pied>div{flex:1;min-width:0}
+.col-pied span{display:block;font-size:14px;color:var(--encre-doux)}
+.col-pied b{font-family:var(--cond);font-weight:700;font-size:26px;color:var(--nuit);white-space:nowrap}
+.col-pied .btn{width:auto;min-width:0;flex:none;padding:0 24px}
+/* Sur un petit téléphone, les icônes Versement / Voyage cèdent leur
+   place au champ des kilomètres. */
+@media(max-width:420px){ .col-bas .segm .ic{display:none} .col-bas .segm button{padding:0 12px} }
+@media(min-width:900px){ .col-pied{bottom:12px} }
+
+/* ── Fiche d'une panne : l'état en clair, le parcours en 4 étapes ── */
+.pn-entete{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:-4px 0 14px;font-size:15px;color:var(--encre-doux)}
+.etat-panne{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;font-size:15.5px;line-height:1.3;color:var(--nuit)}
+.etat-panne .signe{width:28px;height:28px}
+.e-signalee{background:#FBEDEA}
+.e-affectee{background:#EEF0FA}
+.e-terminee{background:#FDF1D6}
+.e-payee{background:var(--ciment)}
+.etapes{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 4px;padding:0}
+.etapes li{display:flex;flex-direction:column;align-items:center;position:relative;text-align:center;font-size:13px;color:var(--encre-doux)}
+.etapes li::before{content:"";position:absolute;top:13px;right:50%;width:100%;height:3px;background:var(--filet)}
+.etapes li:first-child::before{display:none}
+.etapes li.fait::before,.etapes li.actuel::before{background:var(--vert)}
+.etapes .rond{position:relative;z-index:1;width:28px;height:28px;border-radius:14px;background:#fff;border:2.5px solid #C9CFDD;
+  display:flex;align-items:center;justify-content:center}
+.etapes li.fait .rond{background:var(--vert);border-color:var(--vert);color:#fff}
+.etapes li.actuel .rond{background:var(--sable);border:3px solid var(--nuit)}
+.etapes .rond .ic{width:14px;height:14px;stroke-width:3.4}
+.etapes b{margin-top:6px;font-size:14px;font-weight:600;color:var(--encre)}
+.etapes li.actuel b{font-weight:700;color:var(--nuit)}
+.etapes li.avenir b{font-weight:500;color:#6B7390}
+.pn-infos{margin-top:14px;border-top:1px solid var(--ciment)}
+.pn-info{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--ciment)}
+.pn-info-ic{width:40px;height:40px;border-radius:11px;background:#EDEFF7;color:var(--vert);display:flex;align-items:center;justify-content:center;flex:none}
+.pn-info-ic .ic{width:20px;height:20px}
+.pn-info-txt{flex:1;min-width:0}
+.pn-info-txt small{display:block;font-size:13.5px;color:var(--encre-doux)}
+.pn-info-txt b{display:block;font-weight:600;font-size:16px;color:var(--nuit)}
+.pn-info-txt b.num{font-size:22px}
+.pn-info-note{font-size:13.5px;color:var(--encre-doux);text-align:right;max-width:45%}
+.pn-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.pn-actions .btn{width:100%}
 
 /* Case « J'ai ete paye » du garage */
 .pointe-paye{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
@@ -391,113 +605,15 @@ td.pn-col{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
 /* Signal du garage, vu cote direction */
 .tag.t-pointe{background:#E6F0E9;color:#1F5B3C;border:1px solid #BFD9C9}
 
-/* ── Bandeau collecte ──
-   Ne s'affiche que si la semaine est incomplete ET qu'on est en fin de
-   semaine ou que la collecte a commence. Sinon il serait permanent, donc
-   invisible a force d'etre la. */
-.bord-collecte{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:var(--sable);border-radius:var(--r);padding:11px 14px;margin-bottom:20px;cursor:pointer}
-.bord-collecte b{font-family:var(--mono);font-size:11.5px;font-weight:700;color:#4A3A10}
-.bord-collecte i{font-style:normal;font-size:15px;color:#4A3A10;flex:none}
-
-/* ── Flotte en vignettes ── */
-.bord-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding-top:8px}
-@container (min-width:520px){ .bord-grille{grid-template-columns:repeat(5,1fr)} }
-.bord-vig{background:var(--ciment);border-radius:8px;padding:9px 5px 8px;text-align:center;
-  cursor:pointer;border:1px solid transparent}
-.bord-vig.signal{border-color:var(--filet-fonce)}
-.bord-vig-pt{width:7px;height:7px;border-radius:50%;margin:0 auto 5px;background:var(--filet-fonce)}
-.bord-vig-pt.m{background:var(--minium)}
-.bord-vig-pt.s{background:var(--sable)}
-.bord-vig-nom{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--nuit);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bord-vig-et{font-size:9.5px;color:var(--encre-doux);margin-top:2px;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bord-vig-et.r{color:var(--minium)}
-.bord-vig-et.o{color:#8A6720}
-
-/* ── Tableau de bord « Direction » ──
-   Le même écran pour l'admin et la direction : trois cartes de chiffres,
-   puis l'argent de la semaine et ce qui demande attention, puis la flotte.
-   Les boutons d'action n'apparaissent que pour l'admin.
-   Chaque bloc est une pile indépendante (flex qui passe à la ligne) : pas
-   de rangées alignées, donc pas de grand vide sous un bloc court. */
-.dir{display:flex;flex-direction:column;gap:18px}
-.dir .bord-collecte{margin-bottom:0}
-.dir-date{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--encre-doux)}
-.dir-titre{margin:4px 0 0;font-family:"Archivo";font-size:26px;font-weight:800;
-  color:var(--nuit);letter-spacing:-.01em}
-.dir-actions{display:flex;flex-wrap:wrap;gap:8px}
-.dir-actions .bord-btn{flex:1 1 130px;padding:13px 12px}
-.dir-actions .bord-btn.full{flex-basis:100%}
-.dir-cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.dir-carte{background:var(--craie);border:1px solid var(--filet);border-radius:var(--r);
-  padding:16px 18px;display:flex;flex-direction:column;gap:5px;min-width:0}
-.dir-carte.clic{cursor:pointer}
-.dir-carte.caisse{flex-direction:row;align-items:center;gap:16px}
-.dir-carte.caisse .dir-val{color:var(--vert)}
-.dir-carte-corps{display:flex;flex-direction:column;gap:5px;min-width:0}
-.dir-anneau{width:78px;height:78px;flex:none}
-.dir-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--encre-doux)}
-.dir-val{font-family:"Archivo";font-size:26px;font-weight:800;color:var(--nuit);
-  font-variant-numeric:tabular-nums;line-height:1.2}
-.dir-val small{font-size:17px;font-weight:700;color:var(--encre-doux)}
-.dir-sub{font-family:var(--mono);font-size:10.5px;color:var(--encre-doux);line-height:1.5}
-/* Minium foncé pour le texte : le minium de la palette est trop clair
-   pour être lu en petit sur fond blanc, surtout en plein soleil. */
-.dir-sub.rouge{color:#B8503A}
-.dir-pastille{align-self:flex-start;padding:3px 9px;border-radius:12px;background:#FBEFEB;
-  color:#B8503A;font-family:var(--mono);font-size:10.5px;font-weight:700}
-.dir-segments{display:flex;gap:3px;margin:4px 0 2px}
-.dir-segments i{flex:1;height:11px;border-radius:2px;background:var(--vert)}
-.dir-segments i.immo{background:var(--sable)}
-.dir-segments i.perd{background:#B8503A}
-.dir-segments i.attente{background:var(--filet-fonce)}
-.dir-modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:3px;padding-top:8px;border-top:1px solid var(--ciment)}
-
 /* Rentabilité d'un camion : le résultat en tête, bleu s'il gagne, brique s'il perd */
 .rt-verdict{background:var(--vert);color:#fff;border-radius:var(--r);padding:16px;margin-bottom:12px;
   display:flex;flex-direction:column;gap:6px}
-.rt-verdict.perte{background:#B8503A}
-.rt-verdict.attente{background:#5F6579}
+.rt-verdict.perte{background:#A8301B}
+.rt-verdict.attente{background:#555E7A}
 .rt-verdict.attente b{font-size:22px}
-.rt-verdict small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#E4E7F4}
-.rt-verdict b{font-size:30px;line-height:1.1;color:#fff}
-.rt-verdict span{font-size:13px;line-height:1.45}
-.dir-duo{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
-.dir-bloc{background:var(--craie);border:1px solid var(--filet);border-radius:var(--r);
-  padding:16px 15px;min-width:0}
-.dir-duo .argent{flex:3 1 340px}
-.dir-duo .attention{flex:2 1 300px}
-.dir-bloc-tete{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
-  flex-wrap:wrap;margin-bottom:10px}
-.dir-bloc-tete h2{margin:0;font-family:"Archivo";font-size:16px;font-weight:700;color:var(--nuit)}
-.dir-bloc-tete b{font-family:"Archivo";font-size:16px;font-weight:800;color:var(--nuit)}
-.dir-repart{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--ciment-fonce)}
-.dir-repart i{display:block;height:100%}
-.dir-legende{display:flex;flex-wrap:wrap;gap:6px 16px;margin:9px 0 6px;
-  font-family:var(--mono);font-size:10.5px;color:var(--encre)}
-.dir-legende span{display:flex;align-items:center;gap:6px}
-.dir-legende i{width:9px;height:9px;border-radius:2px;flex:none}
-.dir-ligne{display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:9px 0;border-top:1px solid var(--ciment)}
-.dir-ligne-lib{font-size:13px;font-weight:600;color:var(--nuit);min-width:0;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dir-ligne-lib small{display:block;font-family:var(--mono);font-size:10px;font-weight:400;
-  color:var(--encre-doux);margin-top:1px}
-.dir-ligne-val{font-family:"Archivo";font-size:13.5px;font-weight:700;color:var(--encre);
-  white-space:nowrap;font-variant-numeric:tabular-nums}
-.dir-ligne-val.plus{color:var(--vert)}
-.dir-ligne.clic{cursor:pointer}
-.dir-sub.clic{cursor:pointer;color:var(--vert)}
-@container (min-width:760px){
-  .dir-titre{font-size:30px}
-  .dir-actions .bord-btn{flex:0 1 auto;padding:12px 16px}
-  .dir-actions .bord-btn.full{flex-basis:auto}
-}
-
+.rt-verdict small{font-size:14px;color:#E4E7F4}
+.rt-verdict b{font-family:var(--cond);font-size:34px;line-height:1.1;color:#fff}
+.rt-verdict span{font-size:15px;line-height:1.45}
 .logo-entete{height:74px;width:auto;color:#27368B;flex:none}
 .imprime-cloture{display:none;font-size:8.5pt;color:#444;margin:-3pt 0 8pt;font-style:italic}
 
@@ -575,7 +691,9 @@ const auj = () => isoLocal(new Date());
 window.auj = () => auj();
 const jrs = (a,b) => Math.round((new Date(b)-new Date(a))/86400000);
 const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
-const dateCourte = d => d ? (x=>x.getDate()+" "+MOIS[x.getMonth()].slice(0,4))(new Date(d.slice(0,10)+"T00:00:00")) : "—";
+/* Abréviations usuelles : « 23 nov. », « 4 juil. », jamais « 23 nove ». */
+const MOIS_COURT = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const dateCourte = d => d ? (x=>x.getDate()+" "+MOIS_COURT[x.getMonth()])(new Date(d.slice(0,10)+"T00:00:00")) : "—";
 const dateLongue = d => d ? (x=>x.getDate()+" "+MOIS[x.getMonth()]+" "+x.getFullYear())(new Date(d.slice(0,10)+"T00:00:00")) : "—";
 const heureCourte = iso => { const d=new Date(iso); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
 /* Compte les messages d'une panne non encore lus par le rôle donné,
@@ -972,18 +1090,65 @@ function ecranRattachement(){
 }
 
 /* ================= 5. CHARPENTE ================= */
-const ICONES = {
-  bord:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M16 15h2"/></svg>',
-  pannes:'<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9 9a2.8 2.8 0 0 1-4-4l9-9z"/><circle cx="17" cy="7" r="3.4"/></svg>',
-  vendredi:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15h6"/></svg>',
-  camions:'<svg viewBox="0 0 24 24"><path d="M2 16V8h11v8M13 11h4l3 3v2h-3"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
-  garages:'<svg viewBox="0 0 24 24"><path d="M14.5 3.5a4.5 4.5 0 0 0 6 6M20.5 9.5 10 20a3 3 0 0 1-4.2-4.2L16.3 5.3"/></svg>',
-  rapports:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
-  carte:'<svg viewBox="0 0 24 24"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
-  reglages:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>'
+/* Icônes au trait, une seule épaisseur pour toute l'appli. */
+const IC = {
+  bord:'M3 3h7v9H3z M14 3h7v5h-7z M14 12h7v9h-7z M3 16h7v5H3z',
+  cle:'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z',
+  portefeuille:'M20 12V8H6a2 2 0 0 1 0-4h12v4 M4 6v12a2 2 0 0 0 2 2h14v-4 M18 12a2 2 0 0 0 0 4h4v-4z',
+  camion:'M2 5h12v10H2z M14 8h4l3 3.5V15h-7 M4 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M15 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+  carte:'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z M9 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+  garage:'M3 21V9l9-6 9 6v12 M7 21v-8h10v8 M7 17h10',
+  rapports:'M3 3v18h18 M7 15l4-4 3 3 5-6',
+  reglages:'M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M4.9 4.9l2.1 2.1 M17 17l2.1 2.1 M19.1 4.9 17 7 M7 17l-2.1 2.1',
+  plus:'M5 12h.01 M12 12h.01 M19 12h.01',
+  billet:'M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0 M6 12h.01 M18 12h.01',
+  carburant:'M3 22h12 M4 9h10 M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18 M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0V9.83a2 2 0 0 0-.59-1.42L18 5',
+  voyage:'M3 19a3 3 0 1 0 6 0a3 3 0 1 0-6 0 M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15 M15 5a3 3 0 1 0 6 0a3 3 0 1 0-6 0',
+  compteur:'M12 14l4-4 M3.34 19a10 10 0 1 1 17.32 0',
+  document:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M8 13h8 M8 17h5',
+  assurance:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+  message:'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
+  apport:'M12 3v12 M7 10l5 5 5-5 M5 21h14',
+  personne:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
+  colis:'M21 8l-9-5-9 5 9 5 9-5z M3 8v8l9 5 9-5V8 M12 13v8',
+  ajouter:'M12 5v14 M5 12h14',
+  supprimer:'M3 6h18 M8 6V4h8v2 M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6',
+  chevron:'M9 18l6-6-6-6',
+  coche:'M20 6L9 17l-5-5'
 };
+const ic = (nom, cls="ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[nom]}"/></svg>`;
+
+/* Panneaux routiers : la forme dit l'urgence, même sans les couleurs. */
+const SIGNE = {
+  urgent:'<svg class="signe" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4 33 30H3Z" fill="#fff" stroke="#C93A22" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 13v8" stroke="#131B4A" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="25.5" r="1.8" fill="#131B4A"/></svg>',
+  bientot:'<svg class="signe" viewBox="0 0 36 36" aria-hidden="true"><rect x="8" y="8" width="20" height="20" rx="2.5" transform="rotate(45 18 18)" fill="#F2B233" stroke="#131B4A" stroke-width="2"/><path d="M18 13v5.5M18 22.5v.01" stroke="#131B4A" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  afaire:'<svg class="signe" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="4" width="28" height="28" rx="6" fill="#27368B"/><path d="M18 11.5v.01M18 16v9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+  ok:'<svg class="signe" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#27368B"/><path d="M11 18.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+/* Une plaque d'immatriculation dessinée : « AM3276RB » s'écrit « AM 3276 RB ».
+   Un nom qui n'a pas la forme d'une plaque reste tel quel. */
+const formatPlaque = nom => String(nom ?? "").replace(/^([A-Z]{2})[\s-]?(\d{3,4})[\s-]?([A-Z]{1,3})$/i, "$1 $2 $3");
+function plaque(nom, o={}){
+  return `<span class="plaque${o.garage?" garage":""}${o.taille?" "+o.taille:""}"><span>${esc(formatPlaque(nom))}</span></span>`;
+}
+/* Dans un texte DÉJÀ échappé, dessine en plaques les immatriculations
+   (deux lettres, des chiffres, des lettres). */
+const RE_PLAQUE = /\b([A-Z]{2}\d{3,4}[A-Z]{1,3})\b/g;
+function plaquesDansTexte(texteEchappe, garage){
+  return texteEchappe.replace(RE_PLAQUE, m => plaque(m, {taille:"petite", garage}))
+    .replace(/ · (?=<span class="plaque)/g, " ").replace(/(<\/span><\/span>) · /g, "$1 ");
+}
+
+const ICONES = {
+  bord:ic("bord",""), pannes:ic("cle",""), vendredi:ic("portefeuille",""), camions:ic("camion",""),
+  carte:ic("carte",""), garages:ic("garage",""), rapports:ic("rapports",""), reglages:ic("reglages","")
+};
+/* Les quatre premières vues sont dans la barre du bas du téléphone ; les
+   autres passent dans « Plus ». Sur ordinateur, toutes sont dans la barre. */
+const NB_ONGLETS_TEL = 4;
 function vues(){
-  const v=[{id:"bord",lbl:"Bord"},{id:"pannes",lbl:"Pannes"},{id:"vendredi",lbl:"Vendredi"},
+  const v=[{id:"bord",lbl:"Bord"},{id:"pannes",lbl:"Pannes"},{id:"vendredi",lbl:"Collecte"},
            {id:"camions",lbl:"Camions"},{id:"carte",lbl:"Carte"},
            {id:"garages",lbl:"Garages"},{id:"rapports",lbl:"Rapports"}];
   if(moi.role==="admin") v.push({id:"reglages",lbl:"Réglages"});
@@ -1008,9 +1173,14 @@ function charpente(){
   n.innerHTML='<div class="logo-nav">' +
     '<svg viewBox="0 0 785 1121" class="logo logo-cote" aria-hidden="true"><use href="#sceau"/></svg>' +
     '<span>GestFlot</span></div>' +
-    vues().map(v=>`<button data-v="${v.id}">${ICONES[v.id]}<span>${v.lbl}</span></button>`).join("");
-  n.querySelectorAll("button").forEach(b=>b.onclick=()=>aller(b.dataset.v));
+    vues().map((v,i)=>`<button data-v="${v.id}"${i>=NB_ONGLETS_TEL?' class="secondaire"':""}>${ICONES[v.id]}<span>${v.lbl}</span></button>`).join("") +
+    `<button class="nav-plus" onclick="ouvrirPlus()">${ic("plus","")}<span>Plus</span></button>`;
+  n.querySelectorAll("button[data-v]").forEach(b=>b.onclick=()=>aller(b.dataset.v));
 }
+window.ouvrirPlus = () => {
+  ouvrir("Plus", `<div class="plus-liste">${vues().slice(NB_ONGLETS_TEL).map(v=>
+    `<button class="${vue===v.id?"on":""}" onclick="fermer();aller('${v.id}')">${ICONES[v.id]}<span>${v.lbl}</span></button>`).join("")}</div>`);
+};
 function aller(v){ vue=v; etatVue={}; rendu(); window.scrollTo(0,0); }
 window.aller = aller;
 window.setVue = (k,v) => { etatVue[k]=v; rendu(); };
@@ -1167,7 +1337,10 @@ function bandeaux(){
     `<i class="lbl">${enLigne?esc(moi.role==="dg"?"Lecture":"À jour"):"Hors ligne"}</i>`;
 }
 function rendu(){
-  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===vue));
+  document.querySelectorAll("#nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===vue));
+  const plus=document.querySelector("#nav .nav-plus");
+  if(plus) plus.classList.toggle("on", vues().findIndex(v=>v.id===vue) >= NB_ONGLETS_TEL);
+  document.getElementById("topbar")?.classList.toggle("sans-ruban", vue==="bord" || vue==="vendredi");
   bandeaux();
   const f={bord:vBord,pannes:vPannes,vendredi:vVendredi,camions:vCamions,
            carte:vCarte,garages:vGarages,rapports:vRapports,reglages:vReglages}[vue];
@@ -1345,35 +1518,51 @@ function tachesDuJour(){
 let ACTIONS_BORD = [];
 window.tacheBord = i => ACTIONS_BORD[i] && ACTIONS_BORD[i]();
 
+/* La forme du panneau suit l'urgence de la tâche : triangle pour ce qui
+   bloque ou est échu, losange pour ce qui arrive, carré pour le reste. */
+const signeTache = x => x.ton==="" ? SIGNE.urgent : x.ton==="j" ? SIGNE.bientot : SIGNE.afaire;
+/* Une icône par sorte de dépense, pour repérer la ligne d'un coup d'œil. */
+function iconeDepense(m){
+  if(m.nature==="flotte") return "cle";
+  const c=(m.categorie||"").toLowerCase();
+  if(c.includes("carburant")) return "carburant";
+  if(c.includes("assurance")) return "assurance";
+  if(c.includes("visite") || c.includes("tvm")) return "document";
+  if(c.includes("avance") || c.includes("salaire")) return "personne";
+  if(c.includes("camion")) return "cle";
+  return "billet";
+}
+const NB_TACHES_VISIBLES = MAX_TACHES;
+const NB_DEPENSES_VISIBLES = 5;
+window.basculerBord = cle => setVue(cle, !etatVue[cle]);
+
 function vBord(){
-  const c=caisse(), max=referenceSablier();
-  const pct=Math.max(0,Math.min(1, max ? c.solde/max : 0));
+  const c=caisse();
   const actifs=D.camions.filter(x=>x.actif);
   const aujD=new Date(auj()+"T12:00:00"), jourSem=aujD.getDay();
   const NOMS_JOURS=["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"];
-  const dateTitre=`${NOMS_JOURS[jourSem]} ${aujD.getDate()} ${MOIS[aujD.getMonth()]} · semaine ${numSemaine(auj())}`;
+  const dateTitre=`${NOMS_JOURS[jourSem]} ${aujD.getDate()} ${MOIS[aujD.getMonth()]}, semaine ${numSemaine(auj())}`;
+  const prenom = String(moi.nom||"").trim().split(/\s+/)[0];
 
   /* ── Ce qui demande attention ──
-     La liste est déjà triée par urgence réelle (tachesDuJour). Seule la
-     toute première ligne porte la couleur d'alerte, et seulement si elle
-     est vraiment bloquante (ton==="") — pas juste parce qu'elle est en tête. */
+     La liste est déjà triée par urgence réelle (tachesDuJour). On en
+     montre MAX_TACHES ; le bouton du bas déplie le reste. */
   const taches=tachesDuJour();
   ACTIONS_BORD = taches.map(x=>x.action);
+  const toutes = !!etatVue.toutesTaches;
   let listeTaches="";
-  taches.slice(0, MAX_TACHES).forEach((x,i)=>{
-    const urgent = i===0 && x.ton==="";
-    listeTaches+=`<div class="bord-tache ${urgent?"premier":x.ton}" onclick="tacheBord(${i})">
-      <div class="bord-tache-num">${i+1}</div>
-      <div class="bord-tache-txt"><b>${esc(x.titre)}</b><small>${esc(x.detail)}</small></div>
-    </div>`;
+  taches.slice(0, toutes ? taches.length : NB_TACHES_VISIBLES).forEach((x,i)=>{
+    listeTaches+=`<button class="tache" onclick="tacheBord(${i})">${signeTache(x)}
+      <span class="tache-txt"><b>${esc(x.titre)}</b><small>${plaquesDansTexte(esc(x.detail), false)}</small></span>
+      ${ic("chevron")}</button>`;
   });
-  if(taches.length > MAX_TACHES)
-    listeTaches+=`<div class="bord-tache-plus">+ ${taches.length-MAX_TACHES} autre${
-      taches.length-MAX_TACHES>1?"s":""} point${taches.length-MAX_TACHES>1?"s":""} à traiter</div>`;
+  const autres = taches.length - NB_TACHES_VISIBLES;
+  if(autres > 0)
+    listeTaches+=`<button class="btn-voir" onclick="basculerBord('toutesTaches')">${toutes ? "Afficher moins"
+      : `Voir ${autres>1 ? `les ${autres} autres points` : "l'autre point"}`}</button>`;
   if(!taches.length)
-    listeTaches=`<div class="bord-tache v"><div class="bord-tache-num">✓</div>
-      <div class="bord-tache-txt"><b>Rien d'urgent</b>
-      <small>Aucune panne en cours, aucun document échu.</small></div></div>`;
+    listeTaches=`<div class="tache">${SIGNE.ok}<span class="tache-txt"><b>Rien d'urgent</b>
+      <small>Aucune panne en cours, aucun document échu.</small></span></div>`;
 
   /* ── Argent de la semaine ──
      Semaine bornée des deux côtés : une ligne datée par erreur dans le
@@ -1399,29 +1588,35 @@ function vBord(){
      oubliée sans camion saute aux yeux. Une date dans le futur (saisie
      par erreur) ne compte pas, comme pour la semaine. L'admin touche une
      ligne pour la corriger ; un paiement de réparation se corrige depuis
-     sa panne. La direction consulte, sans action. */
+     sa panne. La direction consulte, sans action. On en montre 5, le
+     bouton déplie les suivantes (10 en tout). */
   const dernieres = D.mouvements.filter(m=>m.sens!=="entree" && m.date<=auj())
     .sort((a,b)=>b.date.localeCompare(a.date) || String(b.created_at||"").localeCompare(String(a.created_at||"")))
     .slice(0, NB_DERNIERES_DEPENSES);
+  const toutesDep = !!etatVue.toutesDepenses;
   let lignesArgent = dernieres.length
-    ? `<div class="dir-sub" style="padding:10px 0 2px">${dernieres.length>1 ? `Les ${dernieres.length} dernières dépenses` : "La dernière dépense"}</div>` : "";
-  for(const m of dernieres){
+    ? `<div class="dir-sous">${dernieres.length>1 ? `Les dernières dépenses` : "La dernière dépense"}</div>` : "";
+  for(const m of dernieres.slice(0, toutesDep ? dernieres.length : NB_DEPENSES_VISIBLES)){
     const flotte = m.nature==="flotte";
     const action = !admin() ? "" : flotte ? (m.panne_id ? `ouvrirPanne('${m.panne_id}')` : "") : `corrigerDepense('${m.id}')`;
-    lignesArgent+=`<div class="dir-ligne${action?" clic":""}"${action?` onclick="${action}"`:""}>
-      <div class="dir-ligne-lib">${esc(m.libelle)}<small>${dateCourte(m.date)} · ${
-        m.camion_id ? esc(nomCamion(m.camion_id)) : "général"} · ${flotte ? "réparation" : esc(m.categorie||"externe")}</small></div>
-      <div class="dir-ligne-val">−${fmt(m.montant)}</div></div>`;
+    const balise = action ? "button" : "div";
+    lignesArgent+=`<${balise} class="depense"${action?` onclick="${action}"`:""}>
+      <span class="depense-ic">${ic(iconeDepense(m))}</span>
+      <span class="depense-lib"><b>${esc(m.libelle)}</b><small>${dateCourte(m.date)} ${
+        m.camion_id ? plaque(nomCamion(m.camion_id), {taille:"petite"}) : "<span>Général</span>"} <span>${
+        flotte ? "Réparation" : esc(m.categorie||"Externe")}</span></small></span>
+      <span class="depense-val">−${fmt(m.montant)}</span></${balise}>`;
   }
-  if(apportsSem.length) lignesArgent+=`<div class="dir-sub" style="padding:10px 0 2px">Apports de la semaine</div>`;
+  const suivantes = dernieres.length - NB_DEPENSES_VISIBLES;
+  if(suivantes > 0)
+    lignesArgent+=`<button class="btn-voir" onclick="basculerBord('toutesDepenses')">${toutesDep ? "Afficher moins"
+      : `Voir ${suivantes>1 ? `les ${suivantes} suivantes` : "la suivante"}`}</button>`;
+  if(apportsSem.length) lignesArgent+=`<div class="dir-sous">Apports de la semaine</div>`;
   for(const m of apportsSem)
-    lignesArgent+=`<div class="dir-ligne">
-      <div class="dir-ligne-lib">${esc(m.libelle)}<small>${dateCourte(m.date)} · entrée</small></div>
-      <div class="dir-ligne-val plus">+${fmt(m.montant)}</div></div>`;
-  if(dernieres.length) lignesArgent+=`<div class="dir-sub clic" style="padding:8px 0 4px" onclick="aller('rapports')">Toutes les dépenses : Rapports →</div>`;
-
-  const CIRC=2*Math.PI*25;
-  const couleurAnneau = c.sousSeuil ? "var(--minium)" : pct<0.4 ? "var(--sable)" : "var(--vert)";
+    lignesArgent+=`<div class="depense"><span class="depense-ic">${ic("apport")}</span>
+      <span class="depense-lib"><b>${esc(m.libelle)}</b><small>${dateCourte(m.date)} <span>Entrée</span></small></span>
+      <span class="depense-val plus">+${fmt(m.montant)}</span></div>`;
+  if(dernieres.length) lignesArgent+=`<button class="lien-bloc" onclick="aller('rapports')">Toutes les dépenses dans Rapports</button>`;
 
   /* ── Flotte, camions à problème en tête ── */
   const rangs=[];
@@ -1430,40 +1625,33 @@ function vBord(){
     const pOuv=D.pannes.find(p=>p.camion_id===cam.id&&["signalee","affectee"].includes(p.statut));
     const docPire=documentsCamion(cam).find(d=>d.etat==="echue")
                 || documentsCamion(cam).find(d=>d.etat==="proche");
-    /* pt : couleur du point de statut. Minium seulement quand quelque chose
-       t'attend (aucun garage choisi, ou document échu) ; sable quand c'est
-       déjà pris en charge (garage affecté) ; gris pour le reste, sans alarme. */
-    let pt="g", tonEtat="", court="";
+    /* Bande jaune sur la plaque quand le camion est entre les mains d'un
+       garage ; texte brique quand quelque chose t'attend (aucun garage
+       choisi, ou document échu). */
+    let tonEtat="", court="", garage=false;
     if(pImmo){
       tonEtat="r";
       const g=pOuv&&pOuv.garage_id ? nomGarage(pOuv.garage_id) : null;
-      pt = g ? "s" : "m";
+      garage = !!g;
       court = g ? "Immobilisé" : "Sans garage";
     } else if(pOuv){
-      tonEtat="o";
-      pt = pOuv.garage_id ? "s" : "m";
+      tonEtat="o"; garage = !!pOuv.garage_id;
       court = pOuv.garage_id ? "Au garage" : "À affecter";
     } else if(docPire && docPire.etat==="echue"){
-      tonEtat="r"; pt="m";
-      court = docPire.libelle;
+      tonEtat="r";
+      court = docPire.libelle + " échue";
     }
-    rangs.push({cam, pt, tonEtat, court,
+    rangs.push({cam, tonEtat, court, garage,
       poids: pImmo?0 : pOuv?1 : (docPire&&docPire.etat==="echue")?2 : docPire?3 : 4});
   }
   rangs.sort((a,b)=>a.poids-b.poids || a.cam.nom.localeCompare(b.cam.nom));
   const nbImmo=new Set(D.pannes.filter(p=>p.immobilise&&!p.immob_fin).map(p=>p.camion_id)).size;
   const nbRoute=actifs.length-nbImmo;
-
-  /* « signal » et non « alerte » : la classe globale .alerte ajoute marges
-     et rembourrage, elle écartait les rangées de vignettes. */
   let flotte="";
   for(const r of rangs)
-    flotte+=`<div class="bord-vig ${r.court?"signal":""}" onclick="aller('camions');setVue('detail','${r.cam.id}')">
-      <div class="bord-vig-pt ${r.pt}"></div>
-      <div class="bord-vig-nom">${esc(r.cam.nom)}</div>
-      ${r.court ? `<div class="bord-vig-et ${r.tonEtat}">${esc(r.court)}</div>` : ""}
-    </div>`;
-  const segments = actifs.map((_,i)=>`<i class="${i<Math.max(0,nbRoute)?"":"immo"}"></i>`).join("");
+    flotte+=`<button class="bord-vig" onclick="aller('camions');setVue('detail','${r.cam.id}')">
+      ${plaque(r.cam.nom, {garage:r.garage})}
+      <span class="bord-vig-et ${r.tonEtat}">${esc(r.court || "En service")}</span></button>`;
 
   /* ── Collecte de la semaine ──
      Un camion immobilisé n'a pas de recette à attendre : on ne le compte
@@ -1476,14 +1664,13 @@ function vBord(){
   const restants = attendus.length - nbEncaisses;
   const totalRec = recSemaine.reduce((s,v)=>s+v,0);
 
-  /* Le bandeau n'apparaît qu'en fin de semaine, ou dès que la collecte a
-     commencé. Affiché en permanence dès le lundi, il deviendrait du décor. */
+  /* Le bouton jaune n'apparaît qu'en fin de semaine, ou dès que la collecte
+     a commencé. Affiché en permanence dès le lundi, il deviendrait du décor. */
   const finSemaine = jourSem===5 || jourSem===6 || jourSem===0;
   const montrerCollecte = admin() && restants>0 && (finSemaine || nbEncaisses>0);
-  const bandeauCollecte = montrerCollecte
-    ? `<div class="bord-collecte" onclick="aller('vendredi')">
-        <b>Collecte de la semaine · ${restants} camion${restants>1?"s":""} restant${restants>1?"s":""}</b>
-        <i>→</i></div>`
+  const boutonCollecte = montrerCollecte
+    ? `<button class="heros-collecte" onclick="aller('vendredi')">
+        <span>Collecte : ${restants} camion${restants>1?"s":""} restant${restants>1?"s":""}</span>${ic("chevron")}</button>`
     : "";
 
   /* Semaine précédente, même méthode, sur TOUS les camions actifs : un
@@ -1496,27 +1683,25 @@ function vBord(){
   let tendance = "";
   if(totalPrec>0 && nbEncaisses>0 && restants===0){
     const d = Math.round((totalRec-totalPrec)/totalPrec*100);
-    const fleche = d>0 ? "↑" : d<0 ? "↓" : "=";
-    const couleur = d>0 ? "var(--vert)" : d<0 ? "#B8503A" : "var(--encre-doux)";
-    tendance = ` · <b style="color:${couleur}">${fleche} ${Math.abs(d)} %</b>`;
+    tendance = ` <b>${d>0 ? "↑" : d<0 ? "↓" : "="} ${Math.abs(d)} %</b>`;
   }
   /* Tant que rien n'est encaissé, on dit QUAND a lieu la collecte plutôt
      qu'un « 0 / 12 » qui ressemble à un échec. */
   const quand = jourSem===5 ? "Ce soir" : jourSem===4 ? "Demain"
               : (jourSem===6 || jourSem===0) ? "À saisir" : "Vendredi";
-  const valCollecte = nbEncaisses ? `${nbEncaisses} <small>/ ${attendus.length}</small>` : quand;
-  const subCollecte = nbEncaisses
-    ? `${fmtF(totalRec)} encaissés${restants ? ` · ${restants} en attente` : ""}`
-    : `${attendus.length} camion${attendus.length>1?"s":""} attendu${attendus.length>1?"s":""}`;
+  const valCollecte = nbEncaisses ? `${nbEncaisses}<small> / ${attendus.length}</small>` : quand;
+  const lblCollecte = nbEncaisses ? "recettes saisies" : `${attendus.length} recette${attendus.length>1?"s":""} attendue${attendus.length>1?"s":""}`;
 
   /* Versement / voyage : les recettes de la semaine qui portent un mode.
      Les anciennes, saisies avant le choix, ne comptent pas. */
   const recModes = D.mouvements.filter(m=>m.sens==="entree"&&m.source==="recette"&&dansSemaine(m)&&m.mode);
   const nbVersements = recModes.filter(m=>m.mode==="versement").length;
   const nbVoyages = recModes.length - nbVersements;
-  const modesSemaine = recModes.length ? `<div class="dir-modes">${
-      nbVersements ? `<span class="tag t-vert">${nbVersements} versement${nbVersements>1?"s":""}</span>` : ""}${
-      nbVoyages ? `<span class="tag t-ocre">${nbVoyages} voyage${nbVoyages>1?"s":""}</span>` : ""}</div>` : "";
+  const notes = [];
+  if(nbEncaisses) notes.push(`<b>${fmtF(totalRec)}</b> encaissés${restants ? `, ${restants} en attente` : ""}`);
+  if(recModes.length) notes.push([nbVersements ? `${nbVersements} versement${nbVersements>1?"s":""}` : "",
+    nbVoyages ? `${nbVoyages} voyage${nbVoyages>1?"s":""}` : ""].filter(Boolean).join(" et "));
+  if(totalPrec) notes.push(`Semaine dernière : ${fmtF(totalPrec)}${tendance}`);
 
   /* ── Rentabilité sur 12 mois (admin et DG) ──
      Cachée tant qu'aucun camion n'a un an de recettes : un résultat sur
@@ -1530,97 +1715,74 @@ function vBord(){
       .map(x => !x.r.fiable || !x.r.complete ? "attente" : x.r.resultat<0 ? "perd" : "gagne")
       .sort((a,b) => ORDRE.indexOf(a) - ORDRE.indexOf(b))
       .map(t => `<i class="${t==="gagne"?"":t}"></i>`).join("");
-    carteRentabilite = `<div class="dir-carte clic" onclick="aller('camions');setVue('onglet','rentabilite')">
-      <div class="dir-lbl">Rentabilité · 12 mois</div>
-      <div class="dir-val" style="color:${sr.total<0?"#B8503A":"var(--vert)"}">${fmtSigne(sr.total)} F${sr.incompletes?"*":""}</div>
+    carteRentabilite = `<section class="dir-bloc clic" onclick="aller('camions');setVue('onglet','rentabilite')">
+      <div class="dir-bloc-tete"><h2>Rentabilité sur 12 mois</h2></div>
+      <div class="dir-val" style="color:${sr.total<0?"var(--minium)":"var(--vert)"}">${fmtSigne(sr.total)} F${sr.incompletes?"*":""}</div>
       <div class="dir-segments">${barres}</div>
-      <div class="dir-sub" style="color:var(--encre)">${sr.gagnent} gagne${sr.gagnent>1?"nt":""} · ${sr.perdent} ${sr.perdent>1?"perdent":"perd"}${
-        sr.incompletes ? ` · ${sr.incompletes} fiche${sr.incompletes>1?"s":""} à compléter` : ""}</div>
-      ${sr.recents ? `<div class="dir-sub" style="color:#8A6720">${sr.recents} suivi${sr.recents>1?"s":""} depuis moins d'un an</div>` : ""}
-    </div>`;
+      <div class="dir-sub" style="color:var(--encre)">${sr.gagnent} gagne${sr.gagnent>1?"nt":""}, ${sr.perdent} ${sr.perdent>1?"perdent":"perd"}${
+        sr.incompletes ? `, ${sr.incompletes} fiche${sr.incompletes>1?"s":""} à compléter` : ""}</div>
+      ${sr.recents ? `<div class="dir-sub" style="color:#7A5300">${sr.recents} suivi${sr.recents>1?"s":""} depuis moins d'un an</div>` : ""}
+    </section>`;
   }
 
   /* ── Actions, pour l'admin seul : la direction consulte ── */
   const actions = admin() ? `<div class="dir-actions">
-    <button class="bord-btn primary" onclick="formPanneAdmin()">＋ Panne</button>
-    <button class="bord-btn sec" onclick="formSortie()">Dépense</button>
-    <button class="bord-btn sec" onclick="formApportDG()">Apport DG</button>
-    <button class="bord-btn sec" onclick="aller('vendredi')">Collecte</button>
-    <button class="bord-btn full" onclick="formRecapWeekend()">📊 Récap du weekend → DG</button>
+    <button class="tuile primaire" onclick="formPanneAdmin()">${ic("cle")}<span>Panne</span></button>
+    <button class="tuile" onclick="formSortie()">${ic("billet")}<span>Dépense</span></button>
+    <button class="tuile" onclick="formApportDG()">${ic("apport")}<span>Apport DG</span></button>
+    <button class="tuile" onclick="formRecapWeekend()">${ic("message")}<span>Récap DG</span></button>
   </div>` : "";
 
-  return `<div class="dir">
-  ${bandeauCollecte}
+  const netTxt = depSem
+    ? `<b class="${netSem<0?"neg":""}">${netSem<0?"−":"+"}${fmtF(Math.abs(netSem))}</b> cette semaine (${fmt(recSem)} encaissés, ${fmt(depSem)} dépensés)`
+    : `<b>+${fmtF(recSem)}</b> cette semaine`;
 
-  <div>
-    <div class="dir-date">${esc(dateTitre)}</div>
-    <h1 class="dir-titre">Bonjour.</h1>
-  </div>
+  return `<div class="dir">
+  <section class="heros">
+    <div class="heros-date">${esc(dateTitre)}</div>
+    <h1 class="heros-titre">Bonjour${prenom ? " "+esc(prenom) : "."}</h1>
+    <div class="heros-lbl">En caisse</div>
+    <div class="heros-val">${fmtF(c.solde)}</div>
+    ${c.sousSeuil ? `<span class="heros-seuil">Sous le seuil de ${fmtF(c.seuil)}</span>` : ""}
+    <div class="heros-sub">${netTxt}</div>
+    ${c.nbARegler ? `<div class="heros-sub">À régler aux garages : ${
+        c.engage ? `~${fmtF(c.engage)}` : "non chiffré"} (${c.nbARegler}${
+        c.engage && c.sansEstimation ? `, dont ${c.sansEstimation} non chiffrée${c.sansEstimation>1?"s":""}` : ""})${
+        c.engage ? `. Disponible ensuite : ${fmtF(c.previsionnel)}` : ""}</div>` : ""}
+    <div class="heros-stats">
+      <button onclick="aller('camions')"><b>${Math.max(0,nbRoute)}<small> / ${actifs.length}</small></b>
+        <span>camions disponibles</span></button>
+      <${admin()?"button":"div"}${admin()?` onclick="aller('vendredi')"`:""}><b>${valCollecte}</b>
+        <span>${lblCollecte}</span></${admin()?"button":"div"}>
+    </div>
+    ${notes.length ? `<div class="heros-note">${notes.join(". ")}.</div>` : ""}
+    ${boutonCollecte}
+  </section>
 
   ${actions}
 
-  <div class="dir-cartes">
-    <div class="dir-carte caisse">
-      <svg class="dir-anneau" viewBox="0 0 60 60">
-        <circle cx="30" cy="30" r="25" fill="none" stroke="var(--ciment-fonce)" stroke-width="5"/>
-        <circle cx="30" cy="30" r="25" fill="none" stroke="${couleurAnneau}" stroke-width="5"
-          stroke-dasharray="${CIRC.toFixed(1)}"
-          stroke-dashoffset="${(CIRC*(1-pct)).toFixed(1)}"
-          stroke-linecap="round" transform="rotate(-90 30 30)"/>
-        <text x="30" y="34" text-anchor="middle" font-family="Archivo" font-size="11" font-weight="800"
-          fill="#1B2660">${Math.round(pct*100)}%</text>
-      </svg>
-      <div class="dir-carte-corps">
-        <div class="dir-lbl">En caisse</div>
-        <div class="dir-val">${fmtF(c.solde)}</div>
-        ${c.sousSeuil ? `<span class="dir-pastille">Sous le seuil de ${fmtF(c.seuil)}</span>` : ""}
-        <div class="dir-sub ${netSem<0?"rouge":""}">${
-          depSem ? `+${fmt(recSem)} − ${fmt(depSem)} = ${netSem<0?"−":"+"}${fmtF(Math.abs(netSem))} cette semaine`
-          : `+${fmtF(recSem)} cette semaine`}</div>
-        ${c.nbARegler ? `<div class="dir-sub">À régler aux garages : ${
-            c.engage ? `~${fmtF(c.engage)}` : "non chiffré"} (${c.nbARegler}${
-            c.engage && c.sansEstimation ? `, dont ${c.sansEstimation} non chiffrée${c.sansEstimation>1?"s":""}` : ""})${
-            c.engage ? ` → <b style="color:var(--encre)">disponible ${fmtF(c.previsionnel)}</b>` : ""}</div>` : ""}
-      </div>
-    </div>
-
-    <div class="dir-carte clic" onclick="aller('camions')">
-      <div class="dir-lbl">Camions disponibles</div>
-      <div class="dir-val">${Math.max(0,nbRoute)} <small>/ ${actifs.length}</small></div>
-      <div class="dir-segments">${segments}</div>
-      <div class="dir-sub">${nbImmo ? `${nbImmo} immobilisé${nbImmo>1?"s":""}` : "Aucun camion immobilisé"}</div>
-    </div>
-
-    <div class="dir-carte ${admin()?"clic":""}"${admin()?` onclick="aller('vendredi')"`:""}>
-      <div class="dir-lbl">Collecte de la semaine</div>
-      <div class="dir-val">${valCollecte}</div>
-      <div class="dir-sub">${subCollecte}</div>
-      ${totalPrec ? `<div class="dir-sub">Semaine dernière : ${fmtF(totalPrec)}${tendance}</div>` : ""}
-      ${modesSemaine}
-    </div>
-    ${carteRentabilite}
-  </div>
-
   <div class="dir-duo">
+    <section class="dir-bloc attention">
+      <div class="dir-bloc-tete"><h2>À traiter</h2><span class="compteur${taches.length?"":" calme"}">${taches.length}</span></div>
+      ${listeTaches}
+    </section>
+
     <section class="dir-bloc argent">
       <div class="dir-bloc-tete"><h2>Dépenses de la semaine</h2><b>${fmtF(depSem)}</b></div>
       ${depSem ? `<div class="dir-repart"><i style="width:${pFlotte}%;background:var(--vert)"></i><i style="width:${100-pFlotte}%;background:var(--sable)"></i></div>
       <div class="dir-legende">
-        <span><i style="background:var(--vert)"></i>Réparations · ${fmtF(depFlotte)}</span>
-        <span><i style="background:var(--sable)"></i>Autres dépenses · ${fmtF(depExt)}</span>
+        <span><i style="background:var(--vert)"></i>Réparations ${fmtF(depFlotte)}</span>
+        <span><i style="background:var(--sable)"></i>Autres ${fmtF(depExt)}</span>
       </div>` : `<div class="dir-sub" style="padding-bottom:6px">Aucune dépense cette semaine.</div>`}
       ${lignesArgent}
     </section>
-
-    <section class="dir-bloc attention">
-      <div class="dir-bloc-tete"><h2>Points d'attention</h2><b>${taches.length || "—"}</b></div>
-      ${listeTaches}
-    </section>
   </div>
+
+  ${carteRentabilite}
 
   <section class="dir-bloc">
     <div class="dir-bloc-tete"><h2>Flotte</h2>
-      <span class="dir-sub">${Math.max(0,nbRoute)} en route · ${nbImmo} immobilisé${nbImmo>1?"s":""}</span></div>
+      <span class="dir-sub">${Math.max(0,nbRoute)} en route, ${nbImmo} immobilisé${nbImmo>1?"s":""}</span></div>
     <div class="bord-grille">${flotte}</div>
   </section>
   </div>`;
@@ -1632,7 +1794,7 @@ function lignePanne(p){
     : (p.garage_id ? esc(nomGarage(p.garage_id)) : "");
   const med=mediasDe(p.id);
   return `<div class="ligne" style="cursor:pointer" onclick="ouvrirPanne('${p.id}')">
-    <div class="lib"><b class="im">${esc(nomCamion(p.camion_id))}</b>${enRetard(p)?' <span class="tag t-rouge">retard</span>':""}${p.immobilise&&!p.immob_fin?' <span class="tag t-rouge">arrêté</span>':""}
+    <div class="lib">${plaque(nomCamion(p.camion_id), {garage:p.statut==="affectee"})}${enRetard(p)?' <span class="tag t-rouge">retard</span>':""}${p.immobilise&&!p.immob_fin?' <span class="tag t-rouge">arrêté</span>':""}
       <small>${esc(p.description||p.piece||"—")} · ${age}${med.length?` · ${med.length} pièce${med.length>1?"s":""} jointe${med.length>1?"s":""}`:""}</small></div>
     <div style="text-align:right"><span class="tag ${tags[0]}">${tags[1]}</span>
       ${p.paiement_confirme_garage&&p.statut!=="payee"
@@ -1642,36 +1804,73 @@ function lignePanne(p){
 }
 
 /* ================= 7. FICHE PANNE ================= */
+/* Le parcours d'une panne, et ce que chaque état veut dire en clair :
+   plus jamais « TERMINEE » tel que la base l'écrit. */
+const ETAPES_PANNE = [
+  { statut:"signalee", nom:"Signalée",  date:p=>p.date_signalement },
+  { statut:"affectee", nom:"Au garage", date:p=>p.date_affectation },
+  { statut:"terminee", nom:"Terminée",  date:p=>p.date_fin_travaux },
+  { statut:"payee",    nom:"Payée",     date:p=>p.date_paiement }
+];
+const ETAT_FICHE_PANNE = {
+  signalee:{ signe:"urgent",  titre:"À affecter.",         texte:"Aucun garage n'est encore choisi." },
+  affectee:{ signe:"afaire",  titre:"Au garage.",          texte:"Le garage s'occupe du camion." },
+  terminee:{ signe:"bientot", titre:"Terminée, à régler.", texte:"Le garage attend son paiement." },
+  payee:   { signe:"ok",      titre:"Payée.",              texte:"La panne est réglée." }
+};
+const infoPanne = (icone, label, valeur, note="", gros=false) => `<div class="pn-info">
+  <span class="pn-info-ic">${ic(icone)}</span>
+  <span class="pn-info-txt"><small>${label}</small><b class="${gros?"num":""}">${valeur}</b></span>
+  ${note ? `<span class="pn-info-note">${note}</span>` : ""}</div>`;
+
 window.ouvrirPanne = id => {
   const p=D.pannes.find(x=>x.id===id); if(!p) return;
   const med=mediasDe(id);
-  let h = `<div class="carte" style="margin-bottom:12px">
-    <div class="ligne"><div class="lib"><b>${esc(nomCamion(p.camion_id))}</b>
-      <small>${esc(nomChauffeur(p.chauffeur_id))} · signalé le ${dateLongue(p.date_signalement)}</small></div>
-      <span class="tag ${p.statut==="signalee"?"t-rouge":p.statut==="terminee"?"t-vert":"t-gris"}">${esc(p.statut)}</span></div>
-    ${p.description?`<div class="ligne"><div class="lib"><b>Ce que dit le chauffeur</b><small>${esc(p.description)}</small></div></div>`:""}
-    ${p.garage_id?`<div class="ligne"><div class="lib"><b>Garage</b><small>${esc(nomGarage(p.garage_id))}</small></div></div>`:""}
-    ${p.immobilise?`<div class="ligne"><div class="lib"><b>Immobilisé</b><small>${joursArret(p)} jours ouvrés${p.immob_fin?" (reparti le "+dateCourte(p.immob_fin)+")":""}</small></div></div>`:""}
-    ${p.estimation!=null?`<div class="ligne"><div class="lib"><b>Estimation</b><small>${p.estimation_auto?"calculée sur l'historique":"saisie à la main"}</small></div><span class="num">${fmtF(p.estimation)}</span></div>`:""}
-    ${p.statut==="payee"?`<div class="ligne"><div class="lib"><b>Payé le ${dateCourte(p.date_paiement)}</b><small>pièces ${fmt(p.cout_pieces)} + main-d'œuvre ${fmt(p.cout_mo)}</small></div><span class="num" style="font-weight:700">${fmtF(coutPanne(p))}</span></div>`:""}
-    ${med.length?`<div class="medias" id="med-${id}">${med.map(m=>`<span class="mt">chargement…</span>`).join("")}</div>`:""}
-  </div>`;
+  const etat = ETAT_FICHE_PANNE[p.statut];
+  const iActuel = ETAPES_PANNE.findIndex(e=>e.statut===p.statut);
 
-  h += `<button class="btn sec" style="width:100%;margin-bottom:9px" onclick="ouvrirDiscussion('${id}','admin',\"ouvrirPanne('${id}')\")">
-    Discussion${(()=>{const n=compterNonLus(D.messages,id,"admin");return n?` <span class="tag t-rouge" style="margin-left:4px">${n}</span>`:"";})()}</button>`;
+  let h = `<div class="pn-entete">${plaque(nomCamion(p.camion_id), {taille:"grande", garage:p.statut==="affectee"})}
+    <span>Signalée par ${esc(nomChauffeur(p.chauffeur_id))} le ${dateLongue(p.date_signalement)}</span></div>`;
+  if(etat) h += `<div class="etat-panne e-${p.statut}">${SIGNE[etat.signe]}<span><b>${etat.titre}</b> ${etat.texte}</span></div>`;
+  if(iActuel >= 0){
+    h += `<ol class="etapes">${ETAPES_PANNE.map((e,i)=>{
+      const classe = i<iActuel || p.statut==="payee" ? "fait" : i===iActuel ? "actuel" : "avenir";
+      const d = e.date(p);
+      return `<li class="${classe}"><span class="rond">${classe==="fait" ? ic("coche") : ""}</span>
+        <b>${e.nom}</b><span>${classe==="avenir" ? "à venir" : d ? dateCourte(d) : "—"}</span></li>`;
+    }).join("")}</ol>`;
+  }
 
+  h += `<div class="pn-infos">`;
+  if(p.garage_id) h += infoPanne("garage", "Garage", esc(nomGarage(p.garage_id)));
+  if(p.piece) h += infoPanne("cle", "Pièce", esc(p.piece));
+  h += infoPanne("camion", "Immobilisé", p.immobilise
+    ? `${joursArret(p)} jours ouvrés${p.immob_fin ? ", reparti le "+dateCourte(p.immob_fin) : ""}` : "Non, le camion roule");
+  if(p.estimation!=null) h += infoPanne("billet", "Estimation", fmtF(p.estimation),
+    p.estimation_auto ? "calculée sur l'historique" : "saisie à la main", true);
+  if(p.statut==="payee") h += infoPanne("billet", `Payé le ${dateCourte(p.date_paiement)}`, fmtF(coutPanne(p)),
+    `pièces ${fmt(p.cout_pieces)}, main-d'œuvre ${fmt(p.cout_mo)}`, true);
+  h += `</div>`;
+  if(med.length) h += `<div class="medias" id="med-${id}">${med.map(m=>`<span class="mt">chargement…</span>`).join("")}</div>`;
+
+  /* L'action principale d'abord, la discussion ensuite ; supprimer n'est
+     qu'un lien discret, loin des boutons qu'on touche tous les jours. */
+  h += `<div class="pn-actions">`;
   if(admin()){
     if(p.statut==="signalee"||p.statut==="affectee")
-      h += `<button class="btn" style="width:100%;margin-bottom:9px" onclick="formAffecter('${id}')">${p.garage_id?"Changer de garage":"Affecter un garage"}</button>`;
+      h += `<button class="btn" onclick="formAffecter('${id}')">${p.garage_id?"Changer de garage":"Affecter un garage"}</button>`;
     if(p.statut==="affectee"||p.statut==="terminee")
-      h += `<button class="btn" style="width:100%;margin-bottom:9px" onclick="formPayer('${id}')">Saisir le paiement</button>`;
+      h += `<button class="btn${p.statut==="affectee"?" sec":""}" onclick="formPayer('${id}')">Saisir le paiement</button>`;
     if(p.statut==="terminee"&&p.estimation==null)
-      h += `<button class="btn sec" style="width:100%;margin-bottom:9px" onclick="formEstimation('${id}')">Donner une estimation</button>`;
+      h += `<button class="btn sec" onclick="formEstimation('${id}')">Donner une estimation</button>`;
     if(p.statut==="payee")
-      h += `<button class="btn sec" style="width:100%;margin-bottom:9px" onclick="formCorriger('${id}')">Corriger</button>`;
-    h += `<button class="btn danger" style="width:100%" onclick="confirmerSupprPanne('${id}')">Supprimer</button>`;
+      h += `<button class="btn sec" onclick="formCorriger('${id}')">Corriger</button>`;
   }
-  ouvrir("Panne", h, ()=>chargerMedias(id));
+  h += `<button class="btn sec" onclick="ouvrirDiscussion('${id}','admin',\"ouvrirPanne('${id}')\")">
+    ${ic("message")}Discussion${(()=>{const n=compterNonLus(D.messages,id,"admin");return n?` <span class="tag t-rouge" style="margin-left:4px">${n}</span>`:"";})()}</button>`;
+  h += `</div>`;
+  if(admin()) h += `<button class="lien-danger" onclick="confirmerSupprPanne('${id}')">${ic("supprimer")}Supprimer cette panne</button>`;
+  ouvrir(p.description || p.piece || "Panne", h, ()=>chargerMedias(id));
 };
 async function chargerMedias(id){
   const z=document.getElementById("med-"+id); if(!z) return;
@@ -2024,7 +2223,7 @@ function vPannes(){
       if(p.statut==="payee"){
         const r=aLache(p);
         h += `<div class="ligne" style="cursor:pointer" onclick="ouvrirPanne('${p.id}')">
-          <div class="lib"><b class="im">${esc(nomCamion(p.camion_id))}</b>${r?' <span class="tag t-rouge">a lâché</span>':""}
+          <div class="lib">${plaque(nomCamion(p.camion_id), {garage:p.statut==="affectee"})}${r?' <span class="tag t-rouge">a lâché</span>':""}
           <small>${esc(p.piece||p.type)} · ${esc(nomGarage(p.garage_id))} · ${dateCourte(p.date_paiement)}</small></div>
           <span class="num">${fmt(coutPanne(p))}</span></div>`;
       } else h += lignePanne(p);
@@ -2073,8 +2272,16 @@ const releveCetteSemaine = (c, lundi) => {
 const tagMode = mode => mode==="voyage" ? `<span class="tag t-ocre">voyage</span>`
   : mode==="versement" ? `<span class="tag t-vert">versement</span>` : "";
 const segmMode = (id, mode, style="") => `<div class="segm" id="${id}" style="${style}">
-  <button data-v="versement" class="${mode==="versement"?"on":""}">Versement</button>
-  <button data-v="voyage" class="${mode==="voyage"?"on":""}">Voyage</button></div>`;
+  <button data-v="versement" class="${mode==="versement"?"on":""}">${ic("portefeuille")}Versement</button>
+  <button data-v="voyage" class="${mode==="voyage"?"on":""}">${ic("voyage")}Voyage</button></div>`;
+
+/* « 23 – 29 novembre », ou « 28 décembre – 3 janvier » à cheval sur deux mois. */
+function titreSemaine(lundi){
+  const a=new Date(lundi+"T12:00:00"), b=new Date(ajoutJours(lundi,6)+"T12:00:00");
+  return a.getMonth()===b.getMonth()
+    ? `${a.getDate()} – ${b.getDate()} ${MOIS[b.getMonth()]}`
+    : `${a.getDate()} ${MOIS[a.getMonth()]} – ${b.getDate()} ${MOIS[b.getMonth()]}`;
+}
 
 function vVendredi(){
   if(!admin()) return `<div class="carte"><div class="vide"><b>Réservé à l'administrateur</b>La collecte est saisie par SARANA.</div></div>`;
@@ -2084,85 +2291,90 @@ function vVendredi(){
   const ancre = etatVue.semaineCollecte || auj();
   const lundi = lundiDe(ancre);
   const dimanche = ajoutJours(lundi, 6);
-
   const semaineEnCours = lundi === lundiDe(auj());
-  let h = `<div class="titre-sec">Collecte de la semaine</div>
-    <div class="carte">
-      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
-        <button class="btn sec" style="min-width:0;width:52px;padding:11px 0;font-size:18px"
-          onclick="setVue('semaineCollecte','${ajoutJours(lundi,-7)}')" aria-label="Semaine précédente">←</button>
-        <div style="flex:1;text-align:center">
-          <b style="display:block">${dateCourte(lundi)} → ${dateCourte(dimanche)}</b>
-          <small class="mt">${semaineEnCours ? "Semaine en cours" : "Semaine " + numSemaine(lundi)}</small>
-        </div>
-        <button class="btn sec" style="min-width:0;width:52px;padding:11px 0;font-size:18px"
-          onclick="setVue('semaineCollecte','${ajoutJours(lundi,7)}')" aria-label="Semaine suivante">→</button>
-      </div>
-      ${semaineEnCours ? "" : `<button class="btn sec" style="width:100%;margin-bottom:10px"
-        onclick="setVue('semaineCollecte','${auj()}')">Revenir à la semaine en cours</button>`}
-      <label class="ch" style="margin-bottom:0"><span>Aller à une semaine précise</span>
-        <input type="date" id="c-saut" value="${lundi}" onchange="setVue('semaineCollecte', this.value)"></label>
-      <p class="mt" style="margin-top:9px">Touche un camion déjà encaissé pour corriger son montant.</p>
-    </div>`;
 
   const saisis = actifs.filter(c => recetteSemaine(c.id, lundi));
-  h += `<div class="carte" style="padding:9px 14px 4px"><div class="lib" style="display:flex;justify-content:space-between">
-    <b>${saisis.length} camion${saisis.length>1?"s":""} sur ${actifs.length} encaissé${saisis.length>1?"s":""}</b></div></div>`;
+  const totalSaisi = saisis.reduce((s,c)=>s+(Number(recetteSemaine(c.id, lundi).montant)||0), 0);
+  const segments = actifs.map((_,i)=>`<i class="${i<saisis.length?"ok":""}"></i>`).join("");
+
+  let h = `<section class="heros">
+    <h1 class="heros-titre">Collecte</h1>
+    <div class="semaine-nav">
+      <button onclick="setVue('semaineCollecte','${ajoutJours(lundi,-7)}')" aria-label="Semaine précédente">${ic("chevron","ic ic-g")}</button>
+      <div><b>${titreSemaine(lundi)}</b><span>${semaineEnCours ? "Semaine en cours" : "Semaine " + numSemaine(lundi)}</span></div>
+      <button onclick="setVue('semaineCollecte','${ajoutJours(lundi,7)}')" aria-label="Semaine suivante">${ic("chevron")}</button>
+    </div>
+    <div class="col-segments">${segments}</div>
+    <div class="col-progres"><span>${saisis.length} camion${saisis.length>1?"s":""} sur ${actifs.length} encaissé${saisis.length>1?"s":""}</span><b>${fmtF(totalSaisi)}</b></div>
+  </section>
+  <div class="col-autre">
+    ${semaineEnCours ? "" : `<button class="btn sec" style="margin-bottom:10px"
+      onclick="setVue('semaineCollecte','${auj()}')">Revenir à la semaine en cours</button>`}
+    <details class="col-replie"><summary>${ic("document")}<span>Choisir une autre semaine</span></summary>
+      <div class="col-replie-corps"><label class="ch" style="margin-bottom:0"><span>Aller à la semaine du</span>
+        <input type="date" id="c-saut" value="${lundi}" onchange="setVue('semaineCollecte', this.value)"></label></div>
+    </details>
+  </div>`;
 
   /* Un camion immobilisé n'a pas de recette à attendre : le séparer
      évite de se demander pourquoi il « manque » à l'appel. Le champ de
      saisie reste disponible pour les deux groupes — rien n'est retiré,
-     seul l'affichage est réorganisé. */
+     seul l'affichage est réorganisé. Les camions déjà encaissés sont
+     repliés : la liste à remplir reste courte. */
   const horsService = c => D.pannes.some(p=>p.camion_id===c.id && p.immobilise && !p.immob_fin);
-  const disponibles = actifs.filter(c=>!horsService(c));
-  const indisponibles = actifs.filter(horsService);
-  const ligneCollecte = c => {
+  const aSaisir = actifs.filter(c=>!recetteSemaine(c.id, lundi));
+  const disponibles = aSaisir.filter(c=>!horsService(c));
+  const indisponibles = aSaisir.filter(horsService);
+
+  const ligneFaite = c => {
+    const ch = chauffeurDe(c.id, dimanche), r = recetteSemaine(c.id, lundi);
+    return `<button class="col-fait" onclick="corrigerRecette('${r.id}','${c.id}','${lundi}')">
+      ${plaque(c.nom, {garage:horsService(c)})}
+      <span class="col-fait-qui">${ch?esc(ch.nom):"Sans chauffeur"}, saisi ${r.date===auj()?"aujourd'hui":dateCourte(r.date)}${
+        releveCetteSemaine(c, lundi) ? `<small>Compteur : ${kmInsecable(c.km)}</small>` : ""}</span>
+      <span class="col-fait-val">${fmt(r.montant)}</span>${tagMode(r.mode)}</button>`;
+  };
+  const ligneASaisir = c => {
     const ch = chauffeurDe(c.id, dimanche);
-    const r = recetteSemaine(c.id, lundi);
-    if(r){
-      return `<div class="ligne" style="cursor:pointer;align-items:center" onclick="corrigerRecette('${r.id}','${c.id}','${lundi}')">
-        <div class="lib"><b class="im">${esc(c.nom)}</b>
-          <small>${ch?esc(ch.nom):"sans chauffeur"} · saisi ${r.date===auj()?"aujourd'hui":dateCourte(r.date)}</small>${
-          releveCetteSemaine(c, lundi) ? `<small style="display:block;color:var(--vert)">compteur : ${kmInsecable(c.km)}</small>` : ""}</div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <span class="num" style="font-weight:700">${fmt(r.montant)}</span>
-          ${tagMode(r.mode)}<span class="tag t-vert">encaissé</span></div></div>`;
-    }
-    return `<div class="ligne" style="align-items:center;flex-wrap:wrap">
-      <div class="lib"><b class="im">${esc(c.nom)}</b><small>${ch?esc(ch.nom):"sans chauffeur"}</small></div>
-      <div style="display:flex;gap:8px;align-items:center;flex:none">
-        <input type="number" inputmode="numeric" class="c-montant" data-c="${c.id}"
-          placeholder="Recette" min="0" style="width:118px;text-align:right">
-        <span class="tag t-gris">en attente</span></div>
-      ${segmMode("c-mode-"+c.id, dernierMode(c.id, lundi), "flex:1 0 100%")}
-      <label style="flex:1 0 100%;display:flex;align-items:center;gap:10px;margin-top:8px">
-        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
-          <span style="font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--encre-doux)">Compteur (km)</span>
-          <small class="mt" id="c-km-aide-${c.id}">${esc(aideReleve(c))}</small></span>
-        <input type="number" inputmode="numeric" min="0" class="c-km" data-c="${c.id}" data-dernier="${dernierKm(c)}"
-          placeholder="facultatif" style="width:118px;text-align:right"></label></div>`;
+    const aideKm = c.km_maj_le ? `dernier ${fmt(c.km||0)}` : "jamais relevé";
+    return `<div class="col-ligne" id="c-ligne-${c.id}">
+      <div class="col-haut">
+        <div class="col-qui">${plaque(c.nom, {garage:horsService(c)})}<small>${ch?esc(ch.nom):"Sans chauffeur"}</small></div>
+        <input type="number" inputmode="numeric" class="c-montant" data-c="${c.id}" min="0"
+          placeholder="Recette" aria-label="Recette ${esc(c.nom)}">
+      </div>
+      <div class="col-bas">
+        ${segmMode("c-mode-"+c.id, dernierMode(c.id, lundi))}
+        <label class="col-km" id="c-km-cadre-${c.id}">${ic("compteur")}
+          <input type="number" inputmode="numeric" min="0" class="c-km" data-c="${c.id}" data-dernier="${dernierKm(c)}"
+            placeholder="${esc(aideKm)}" aria-label="Compteur de ${esc(c.nom)} en km"></label>
+      </div>
+      <small class="col-aide" id="c-km-aide-${c.id}" aria-live="polite"></small>
+    </div>`;
   };
 
-  h += `<div class="carte" style="padding-top:6px">`;
+  if(saisis.length){
+    h += `<details class="col-replie"><summary><span class="rond">${ic("coche")}</span>
+      <span>${saisis.length} camion${saisis.length>1?"s":""} déjà encaissé${saisis.length>1?"s":""}</span>
+      <span class="voir"><span class="v-ouvrir">Voir</span><span class="v-fermer">Masquer</span></span></summary>
+      <div class="col-replie-corps"><p class="mt" style="padding-bottom:4px">Touche un camion pour corriger son montant.</p>
+      ${saisis.map(ligneFaite).join("")}</div></details>`;
+  }
   if(disponibles.length){
-    h += `<div class="grp"><span>Recettes attendues</span><b>${disponibles.length}</b></div>`;
-    for(const c of disponibles) h += ligneCollecte(c);
+    h += `<div class="col-titre"><h2>À saisir</h2><span>${disponibles.length} camion${disponibles.length>1?"s":""}</span></div>
+      <div class="col-liste">${disponibles.map(ligneASaisir).join("")}</div>`;
   }
   if(indisponibles.length){
-    h += `<div class="grp"><span>Au garage — recette possible si déjà remise</span><b>${indisponibles.length}</b></div>`;
-    for(const c of indisponibles) h += ligneCollecte(c);
+    h += `<div class="col-titre"><h2>Au garage</h2><span>Recette possible si déjà remise</span></div>
+      <div class="col-liste">${indisponibles.map(ligneASaisir).join("")}</div>`;
   }
-  const restants = actifs.length - saisis.length;
-  if(restants > 0){
-    h += `<div class="ligne" style="border-bottom:0;padding-top:14px"><div class="lib"><b>Nouvelles saisies</b>
-      <small>Camions encore en attente ci-dessus</small></div>
-      <span class="num" id="c-total" style="font-size:20px;font-weight:700">0 F</span></div>
-      <button class="btn" style="width:100%" onclick="validerCollecte(\'${lundi}\')">Enregistrer</button>`;
+  if(aSaisir.length){
+    h += `<div class="col-pied"><div><span>Nouvelles saisies</span><b id="c-total">0 F</b></div>
+      <button class="btn" onclick="validerCollecte('${lundi}')">Enregistrer</button></div>`;
   } else {
-    h += `<div class="ligne" style="border-bottom:0;padding-top:6px"><div class="lib">
-      <b>Tous les camions sont encaissés</b><small>Touche une ligne ci-dessus pour corriger un montant.</small></div></div>`;
+    h += `<div class="carte"><div class="vide"><b>Tous les camions sont encaissés</b>
+      Ouvre la liste ci-dessus pour corriger un montant.</div></div>`;
   }
-  h += `</div>`;
   return h;
 }
 window.apres_vendredi = () => {
@@ -2175,14 +2387,16 @@ window.apres_vendredi = () => {
   /* Avertir dès la frappe d'un compteur plus petit que le dernier relevé. */
   document.querySelectorAll(".c-km").forEach(i=>i.addEventListener("input", ()=>{
     const v = Number(i.value)||0, dernier = Number(i.dataset.dernier)||0;
-    const aide = document.getElementById("c-km-aide-"+i.dataset.c), c = camion(i.dataset.c);
+    const id = i.dataset.c, c = camion(id);
     const tropPetit = v>0 && v<dernier;
-    if(aide && c){
-      aide.textContent = tropPetit ? `Plus petit que le dernier relevé (${kmInsecable(dernier)}) : vérifie le chiffre` : aideReleve(c);
-      aide.style.color = tropPetit ? "#B8503A" : "";
-      aide.style.fontWeight = tropPetit ? "700" : "";
+    const aide = document.getElementById("c-km-aide-"+id);
+    if(aide){
+      aide.textContent = tropPetit && c
+        ? `Plus petit que le dernier relevé : ${kmInsecable(dernier)} le ${dateCourte(c.km_maj_le)}` : "";
+      aide.classList.toggle("on", tropPetit);
     }
-    i.style.borderColor = tropPetit ? "#B8503A" : "";
+    document.getElementById("c-km-cadre-"+id)?.classList.toggle("erreur", tropPetit);
+    document.getElementById("c-ligne-"+id)?.classList.toggle("erreur", tropPetit);
   }));
   maj();
 };
@@ -2744,27 +2958,31 @@ function vCamions(){
       `<button class="${onglet===x[0]?"on":""}" onclick="ongletCamions('${x[0]}')">${x[1]}</button>`).join("")}</div>`;
   if(onglet==="rentabilite") return h + vRentabilite();
   if(onglet==="prix") return h + vPrixVoyage();
+  /* Sur téléphone, la plaque reste fixe à gauche et le Net vient juste
+     après : on lit l'essentiel sans faire glisser le tableau. */
   h+=`<div class="titre-sec">Ce que chaque camion rapporte, ce qu'il coûte</div>
-    <div class="carte"><div class="scroll-x"><table><thead><tr>
-    <th>Camion</th><th class="n">Recette</th><th class="n">Réparations</th><th class="n">Externes</th>
-    <th class="n">Arrêt</th><th class="n">Manque</th><th class="n">Net</th></tr></thead><tbody>`;
+    <div class="carte"><div class="scroll-x scroll-fixe"><table class="tab-fixe"><thead><tr>
+    <th>Camion</th><th class="n net">Net</th><th class="n">Recette</th><th class="n">Réparations</th><th class="n">Externes</th>
+    <th class="n">Arrêt</th><th class="n">Manque</th></tr></thead><tbody>`;
   const tot={r:0,rep:0,e:0,a:0,m:0,n:0};
   for(const c of D.camions){
     const b=bilanCamion(c.id);
     tot.r+=b.recette; tot.rep+=b.reparations; tot.e+=b.externes; tot.a+=b.arret; tot.m+=b.manque; tot.n+=b.net;
     const pire = c.actif ? pireStatutDocuments(c) : {etat:"ok"};
     h+=`<tr onclick="setVue('detail','${c.id}')" style="cursor:pointer">
-      <td><b class="im">${esc(c.nom)}</b>${c.actif?"":' <span class="tag t-gris">retiré</span>'}
-        ${pire.etat!=="ok" ? " "+badgeDocument(pire) : ""}<br><small class="mt">${esc(c.modele||"")}</small></td>
+      <td>${plaque(c.nom)}${c.actif?"":' <span class="tag t-gris">retiré</span>'}
+        <small class="mt">${esc(c.modele||"")}${pire.etat!=="ok" ? " "+badgeDocumentEtiquete(pire) : ""}</small></td>
+      <td class="n net" style="font-weight:700;color:${b.net<0?"var(--minium)":"var(--nuit)"}">${fmt(b.net)}</td>
       <td class="n">${fmt(b.recette)}</td><td class="n">${fmt(b.reparations)}</td>
       <td class="n">${fmt(b.externes)}</td>
-      <td class="n">${b.arret||"—"}</td><td class="n">${fmt(b.manque)}</td>
-      <td class="n" style="font-weight:700;color:${b.net<0?"var(--minium)":"var(--vert)"}">${fmt(b.net)}</td></tr>`;
+      <td class="n">${b.arret||"—"}</td><td class="n">${fmt(b.manque)}</td></tr>`;
   }
-  h+=`<tr><td><b>Total flotte</b></td><td class="n"><b>${fmt(tot.r)}</b></td><td class="n"><b>${fmt(tot.rep)}</b></td>
+  h+=`<tr><td><b>Total flotte</b></td><td class="n net"><b>${fmt(tot.n)}</b></td><td class="n"><b>${fmt(tot.r)}</b></td><td class="n"><b>${fmt(tot.rep)}</b></td>
     <td class="n"><b>${fmt(tot.e)}</b></td>
-    <td class="n"><b>${tot.a||"—"}</b></td><td class="n"><b>${fmt(tot.m)}</b></td><td class="n"><b>${fmt(tot.n)}</b></td></tr>
-    </tbody></table></div><p class="mt" style="margin-top:11px"><b>Manque</b> = jours ouvrés d'arrêt × recette journalière moyenne.
+    <td class="n"><b>${tot.a||"—"}</b></td><td class="n"><b>${fmt(tot.m)}</b></td></tr>
+    </tbody></table></div>
+    <p class="glisser no-print">${ic("voyage")}Glisse le tableau vers la gauche pour voir les autres colonnes.</p>
+    <p class="mt" style="margin-top:11px"><b>Manque</b> = jours ouvrés d'arrêt × recette journalière moyenne.
     <b>Net</b> = recette − réparations − dépenses externes − manque.</p></div>`;
   return h;
 }
@@ -2830,7 +3048,7 @@ function vRentabilite(){
     <th>Camion</th><th class="n">Recettes</th><th class="n">Coûts</th><th class="n">Résultat</th></tr></thead><tbody>`;
   for(const {c, r} of lignes){
     const etoile = r.complete ? "" : "*";
-    const nom = `<b class="im">${esc(c.nom)}</b>${c.actif?"":' <span class="tag t-gris">retiré</span>'}`;
+    const nom = `${plaque(c.nom)}${c.actif?"":' <span class="tag t-gris">retiré</span>'}`;
     if(!r.fiable){
       h += `<tr onclick="setVue('renta','${c.id}')" style="cursor:pointer">
         <td>${nom}<br><small class="mt">${r.debutSuivi ? "suivi depuis le "+dateCourte(r.debutSuivi)+" "+r.debutSuivi.slice(0,4) : "aucune recette"}</small></td>
@@ -3505,7 +3723,7 @@ function vRapports(){
   const gp = pannesParCamion(b.d1,b.d2);
   const pannesDe = new Map(gp.map(g=>[g.id,g]));
   if(per==="semaine"){
-    h+=`<div class="titre-sec">Recettes par camion</div><div class="carte"><div class="scroll-x"><table><thead><tr>
+    h+=`<div class="titre-sec">Recettes par camion</div><div class="carte"><div class="scroll-x scroll-fixe"><table class="tab-fixe"><thead><tr>
       <th>Camion</th><th>Chauffeur</th><th class="n">Recette</th><th>Pannes</th><th class="n">Réparations</th><th class="n">Autres</th></tr></thead><tbody>`;
     let vide=true;
     for(const c of D.camions){
@@ -3515,7 +3733,7 @@ function vRapports(){
          apparaître aussi, de même qu'un camion immobilisé sans recette. */
       if(!bb.recette&&!bb.reparations&&!bb.externes&&!g) continue;
       vide=false; const ch=chauffeurDe(c.id,b.d2);
-      h+=`<tr><td><b>${esc(c.nom)}</b></td><td>${ch?esc(ch.nom):"—"}</td>
+      h+=`<tr><td>${plaque(c.nom)}</td><td>${ch?esc(ch.nom):"—"}</td>
         <td class="n">${fmt(bb.recette)}</td>
         <td class="pn-col${g&&g.arret?" pn-rouge":""}">${g ? g.pannes.length+(g.arret?` · arrêt ${g.arret} j`:"") : "—"}</td>
         <td class="n">${fmt(bb.reparations)}</td><td class="n">${fmt(bb.externes)}</td></tr>`;
@@ -3527,7 +3745,7 @@ function vRapports(){
     h+=`<div class="titre-sec">Dépenses externes</div>`+tableauExternes(b.d1,b.d2);
   } else {
     h+=`<div class="titre-sec">Quels camions nourrissent, lesquels mangent</div>
-      <div class="carte"><div class="scroll-x"><table><thead><tr>
+      <div class="carte"><div class="scroll-x scroll-fixe"><table class="tab-fixe"><thead><tr>
       <th>Camion</th><th class="n">Recette</th><th class="n">Pièces</th><th class="n">MO</th>
       <th class="n">Autres</th><th class="n">Pannes</th><th class="n">Arrêt</th><th class="n">Manque</th><th class="n">Net</th></tr></thead><tbody>`;
     /* « Autres » : les dépenses externes rattachées au camion (carburant,
@@ -3539,7 +3757,7 @@ function vRapports(){
     const l=D.camions.map(c=>({c,b:bilanCamion(c.id,b.d1,b.d2),g:pannesDe.get(c.id)}))
       .filter(x=>x.b.recette||x.b.reparations||x.b.externes||x.g).sort((a,z)=>a.b.net-z.b.net);
     if(!l.length) h+=`<tr><td colspan="9" class="mt">Aucun mouvement sur la période.</td></tr>`;
-    for(const x of l) h+=`<tr><td><b>${esc(x.c.nom)}</b></td><td class="n">${fmt(x.b.recette)}</td>
+    for(const x of l) h+=`<tr><td>${plaque(x.c.nom)}</td><td class="n">${fmt(x.b.recette)}</td>
       <td class="n">${fmt(x.b.pieces)}</td><td class="n">${fmt(x.b.mo)}</td><td class="n">${fmt(x.b.externes)}</td>
       <td class="n">${x.g?x.g.pannes.length:"—"}</td>
       <td class="n">${x.b.arret||"—"}</td><td class="n">${fmt(x.b.manque)}</td>
@@ -3973,7 +4191,7 @@ function rendreChauffeur(){
   } else {
     h += `<div class="carte" style="text-align:center;padding:22px 14px">
       <div class="lbl">Votre camion</div>
-      <div class="gros num" style="font-size:32px">${esc(camion.nom)}</div>
+      <div style="margin:6px 0 2px">${plaque(camion.nom, {taille:"grande"})}</div>
       <div class="mt">${esc(camion.modele||"")}</div>
       <div style="margin-top:11px">
         <span class="tag ${arret?"t-rouge":"t-vert"}">${arret?"à l'arrêt":"en route"}</span></div></div>`;
@@ -4497,7 +4715,7 @@ function rendreGarage(){
       const nl = compterNonLus(G.messages, p.id, "garage");
       h += `<div class="carte">
         <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px">
-          <div><b style="font-size:18px">${esc(camionG(p.camion_id))}</b>
+          <div>${plaque(camionG(p.camion_id))}
             <div class="mt">${esc(modeleG(p.camion_id))}</div></div>
           <span class="tag t-ocre" style="white-space:nowrap">${esc(depuis(p.date_affectation))}</span></div>
         <div style="margin-top:11px;padding:11px;background:var(--ciment);border-radius:8px">
@@ -4548,7 +4766,7 @@ function rendreGarage(){
       const mo = Number(p.cout_mo)||0, pi = Number(p.cout_pieces)||0;
       const chiffre = mo+pi > 0;
       h += `<div class="ligne">
-      <div class="lib"><b>${esc(camionG(p.camion_id))}</b>
+      <div class="lib">${plaque(camionG(p.camion_id))}
         <small>${esc(p.piece || p.description || "Réparation")} · ${dateCourte(p.date_fin_travaux || p.date_paiement)}</small>
         <small>${chiffre
           ? `Main-d'œuvre ${fmt(mo)} · pièces ${fmt(pi)}`
