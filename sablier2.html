@@ -430,10 +430,10 @@ td.pn-col{font-family:var(--mono);font-size:14.5px;white-space:nowrap}
 .heros-collecte{margin-top:16px;width:100%;min-height:52px;border-radius:12px;background:var(--sable);color:var(--nuit);
   display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;font-weight:700;font-size:16px;text-align:left}
 
-.dir-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.dir-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
 .tuile{min-height:84px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   font-weight:600;font-size:14.5px;line-height:1.15;background:var(--craie);color:var(--nuit);border:1.5px solid var(--filet);
-  padding:8px 4px;text-align:center}
+  padding:8px 4px;text-align:center;min-width:0;overflow-wrap:anywhere}
 .tuile.primaire{background:var(--vert);color:#fff;border-color:var(--vert)}
 .tuile .ic{width:24px;height:24px}
 
@@ -596,11 +596,48 @@ td.pn-col{font-family:var(--mono);font-size:14.5px;white-space:nowrap}
 .pn-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 .pn-actions .btn{width:100%}
 
-/* Case « J'ai ete paye » du garage */
-.pointe-paye{display:flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
-.pointe-paye input{width:15px;height:15px;accent-color:var(--vert);cursor:pointer;flex:none}
-.pointe-paye span{font-size:11px;color:var(--encre-doux)}
-.pointe-paye input:checked+span{color:var(--vert);font-weight:600}
+/* ── Fiche camion : un bandeau de nuit, puis 4 onglets ── */
+.fiche-retour{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-8px 0 4px -4px;color:#C9D0EA;font-size:15px}
+.fiche-retour .ic{width:20px;height:20px}
+.fiche-sous{margin-top:10px;font-size:16px;color:#DDE2F3}
+.fiche-etat{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:8px;background:var(--sable);color:var(--nuit);font-weight:700;font-size:14px}
+.fiche-etat.gris{background:#C9D0EA}
+/* Les 4 onglets tiennent sur une ligne, même sur un petit téléphone */
+.fiche-onglets{margin-top:24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.fiche-onglets button{padding:0 4px;font-size:15px}
+@media(max-width:360px){ .fiche-onglets button{font-size:14px} }
+@media(min-width:900px){ .fiche-onglets{display:flex} .fiche-onglets button{padding:0 18px} }
+.fiche-h2{margin:0;font-size:24px;color:var(--nuit)}
+.fiche-net{margin-top:4px;font-family:var(--cond);font-weight:700;font-size:44px;line-height:1;font-variant-numeric:tabular-nums;color:var(--nuit)}
+.fiche-net.neg{color:var(--minium)}
+.fiche-stats{display:grid;grid-template-columns:1fr 1fr;margin-top:14px;padding-top:12px;border-top:1px solid var(--ciment)}
+.fiche-stats>div{min-width:0}
+.fiche-stats>div+div{border-left:1px solid var(--ciment);padding-left:14px}
+.fiche-stats b{display:block;font-family:var(--cond);font-weight:700;font-size:26px;color:var(--nuit)}
+.fiche-stats span{font-size:14px;color:var(--encre-doux)}
+.fiche-ligne{display:flex;gap:12px;align-items:center;width:100%;padding:12px 0;border-top:1px solid var(--ciment);text-align:left;color:var(--nuit)}
+.carte>.fiche-h2+.fiche-ligne{margin-top:8px}
+.fiche-ligne .signe{width:30px;height:30px}
+.fiche-ligne-txt{flex:1;min-width:0}
+.fiche-ligne-txt b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.fiche-ligne-txt small{display:block;margin-top:2px;font-size:14px;color:var(--encre-doux)}
+.fiche-ligne>.ic{width:20px;height:20px;color:#8890AA}
+.fiche-ligne .lien{flex:none;min-height:44px;padding:0 2px;font-size:15px;font-weight:600;color:var(--vert)}
+.calcul .num.moins{color:#A8301B}
+.calcul .ligne.total{border-top:1px solid var(--filet-fonce)}
+.calcul-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:4px;padding-top:12px;border-top:2px solid var(--nuit)}
+.calcul-total b{font-size:17px;color:var(--nuit)}
+.calcul-total .num{font-size:32px;color:var(--vert)}
+.calcul-total .num.neg{color:var(--minium)}
+/* ── Garage : une case par réparation terminée ── */
+.gar-rep-tete{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gar-rep-quoi{margin-top:10px;font-weight:600;font-size:16.5px;color:var(--nuit)}
+.gar-rep-montant{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:10px;font-size:14px;color:var(--encre-doux)}
+.gar-rep-montant .num{font-size:22px;color:var(--nuit);white-space:nowrap}
+.btn-discret{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:6px;
+  color:var(--vert);font-weight:600;font-size:15.5px}
+.btn-discret .ic{width:19px;height:19px}
+
 
 /* Signal du garage, vu cote direction */
 .tag.t-pointe{background:#E6F0E9;color:#1F5B3C;border:1px solid #BFD9C9}
@@ -1123,6 +1160,7 @@ const SIGNE = {
   urgent:'<svg class="signe" viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4 33 30H3Z" fill="#fff" stroke="#C93A22" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 13v8" stroke="#131B4A" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="25.5" r="1.8" fill="#131B4A"/></svg>',
   bientot:'<svg class="signe" viewBox="0 0 36 36" aria-hidden="true"><rect x="8" y="8" width="20" height="20" rx="2.5" transform="rotate(45 18 18)" fill="#F2B233" stroke="#131B4A" stroke-width="2"/><path d="M18 13v5.5M18 22.5v.01" stroke="#131B4A" stroke-width="2.6" stroke-linecap="round"/></svg>',
   afaire:'<svg class="signe" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="4" width="28" height="28" rx="6" fill="#27368B"/><path d="M18 11.5v.01M18 16v9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+  ajour:'<svg class="signe" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#E6E9F0"/><path d="M11 18.5l5 5 9-10" fill="none" stroke="#27368B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   ok:'<svg class="signe" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#27368B"/><path d="M11 18.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 
@@ -1340,7 +1378,7 @@ function rendu(){
   document.querySelectorAll("#nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===vue));
   const plus=document.querySelector("#nav .nav-plus");
   if(plus) plus.classList.toggle("on", vues().findIndex(v=>v.id===vue) >= NB_ONGLETS_TEL);
-  document.getElementById("topbar")?.classList.toggle("sans-ruban", vue==="bord" || vue==="vendredi");
+  document.getElementById("topbar")?.classList.toggle("sans-ruban", vue==="bord" || vue==="vendredi" || (vue==="camions" && !!etatVue.detail));
   bandeaux();
   const f={bord:vBord,pannes:vPannes,vendredi:vVendredi,camions:vCamions,
            carte:vCarte,garages:vGarages,rapports:vRapports,reglages:vReglages}[vue];
@@ -1716,7 +1754,7 @@ function vBord(){
       .sort((a,b) => ORDRE.indexOf(a) - ORDRE.indexOf(b))
       .map(t => `<i class="${t==="gagne"?"":t}"></i>`).join("");
     carteRentabilite = `<section class="dir-bloc clic" onclick="aller('camions');setVue('onglet','rentabilite')">
-      <div class="dir-bloc-tete"><h2>Rentabilité sur 12 mois</h2></div>
+      <div class="dir-bloc-tete"><h2>Résultat sur 12 mois</h2></div>
       <div class="dir-val" style="color:${sr.total<0?"var(--minium)":"var(--vert)"}">${fmtSigne(sr.total)} F${sr.incompletes?"*":""}</div>
       <div class="dir-segments">${barres}</div>
       <div class="dir-sub" style="color:var(--encre)">${sr.gagnent} gagne${sr.gagnent>1?"nt":""}, ${sr.perdent} ${sr.perdent>1?"perdent":"perd"}${
@@ -2962,7 +3000,7 @@ function vCamions(){
      après : on lit l'essentiel sans faire glisser le tableau. */
   h+=`<div class="titre-sec">Ce que chaque camion rapporte, ce qu'il coûte</div>
     <div class="carte"><div class="scroll-x scroll-fixe"><table class="tab-fixe"><thead><tr>
-    <th>Camion</th><th class="n net">Net</th><th class="n">Recette</th><th class="n">Réparations</th><th class="n">Externes</th>
+    <th>Camion</th><th class="n net">Net de la période</th><th class="n">Recette</th><th class="n">Réparations</th><th class="n">Externes</th>
     <th class="n">Arrêt</th><th class="n">Manque</th></tr></thead><tbody>`;
   const tot={r:0,rep:0,e:0,a:0,m:0,n:0};
   for(const c of D.camions){
@@ -2983,7 +3021,7 @@ function vCamions(){
     </tbody></table></div>
     <p class="glisser no-print">${ic("voyage")}Glisse le tableau vers la gauche pour voir les autres colonnes.</p>
     <p class="mt" style="margin-top:11px"><b>Manque</b> = jours ouvrés d'arrêt × recette journalière moyenne.
-    <b>Net</b> = recette − réparations − dépenses externes − manque.</p></div>`;
+    <b>Net de la période</b> = recettes − réparations − dépenses rattachées − manque à gagner, sans l'usure du camion.</p></div>`;
   return h;
 }
 window.ongletCamions = o => { etatVue.onglet = o; etatVue.renta = null; rendu(); };
@@ -3045,7 +3083,7 @@ function vRentabilite(){
   }
 
   h += `<div class="carte"><div class="scroll-x"><table><thead><tr>
-    <th>Camion</th><th class="n">Recettes</th><th class="n">Coûts</th><th class="n">Résultat</th></tr></thead><tbody>`;
+    <th>Camion</th><th class="n">Recettes</th><th class="n">Coûts</th><th class="n">Résultat sur 12 mois</th></tr></thead><tbody>`;
   for(const {c, r} of lignes){
     const etoile = r.complete ? "" : "*";
     const nom = `${plaque(c.nom)}${c.actif?"":' <span class="tag t-gris">retiré</span>'}`;
@@ -3082,14 +3120,14 @@ function detailRentabilite(id){
     <div class="titre-sec">${esc(c.nom)} · 12 derniers mois</div>`;
   /* Suivi depuis moins d'un an : pas de verdict, on dit pourquoi et quand. */
   if(!r.fiable) h += `<div class="rt-verdict attente">
-      <small>Résultat</small>
+      <small>Résultat sur 12 mois</small>
       <b class="num">Pas encore calculable</b>
       <span>${r.debutSuivi
         ? `GestFlot ne suit les recettes de ce camion que depuis le ${dateLongue(r.debutSuivi)}, alors que l'usure se compte sur 12 mois.
            Le résultat s'affichera le ${dateLongue(r.dispoLe)}, quand un an de recettes sera enregistré.`
         : "Aucune recette n'est enregistrée pour ce camion."}</span></div>`;
   else h += `<div class="rt-verdict${r.resultat<0?" perte":""}">
-      <small>Résultat</small>
+      <small>Résultat sur 12 mois</small>
       <b class="num">${r.resultat<0?"−":"+"}${fmtF(Math.abs(r.resultat))}</b>
       <span>${r.resultat<0
         ? `Ce camion a coûté ${fmtF(-r.resultat)} de plus qu'il n'a rapporté.`
@@ -3272,116 +3310,189 @@ function brancherPrixVoyage(){
 }
 window.apres_camions = () => { if(document.getElementById("pv-camion")) brancherPrixVoyage(); };
 
+/* ================= Fiche d'un camion : un bandeau, puis 4 onglets =================
+   Résumé (l'essentiel et ce qui demande attention), Historique, Coûts
+   (les mots de l'argent, toujours les mêmes) et Fiche technique. */
+const ONGLETS_FICHE = [["resume","Résumé"],["historique","Historique"],["couts","Coûts"],["fiche","Fiche"]];
+/* Texte d'un document dans la fiche : ce qu'il faut savoir, en clair. */
+function texteDocFiche(d){
+  const auKm = d.type==="vidange" || d.type==="pneus";
+  if(d.etat==="aRenseigner") return auKm ? "Kilométrage à relever" : "Date à renseigner";
+  if(auKm){
+    if(d.etat==="echue") return `En retard de ${fmtKm(d.reste)}`;
+    return `Prochaine dans ${fmtKm(d.reste)}`;
+  }
+  if(d.etat==="echue") return d.type==="tvm" ? "Échue depuis le 1er janvier" : `Échue depuis ${d.jours} jour${d.jours>1?"s":""}`;
+  if(d.etat==="proche") return `À renouveler dans ${d.jours} jour${d.jours>1?"s":""}`;
+  return d.echeance ? `À jour jusqu'au ${dateLongue(d.echeance)}` : "À jour";
+}
+const SIGNE_DOC = { echue:"urgent", proche:"bientot", aRenseigner:"afaire", ok:"ajour" };
+const SIGNE_PANNE = { signalee:"urgent", affectee:"afaire", terminee:"bientot" };
+window.ficheRetour = () => { etatVue.ongletFiche = null; setVue("detail", null); };
+
 function detailCamion(id){
   const c=camion(id); if(!c){ etatVue.detail=null; return vCamions(); }
   const b=bilanCamion(id), ch=chauffeurDe(id);
-  let h=`<button class="btn sec mini no-print" style="margin-bottom:13px" onclick="setVue('detail',null)">← Tous les camions</button>
-    <div class="titre-sec">${esc(c.nom)}${c.modele?" · "+esc(c.modele):""}</div><div class="carte">
-    <div class="ligne"><div class="lib"><b>Chauffeur</b></div><span>${ch?esc(ch.nom):"—"}</span></div>
-    <div class="ligne"><div class="lib"><b>Recette cumulée</b></div><span class="num">${fmtF(b.recette)}</span></div>
-    <div class="ligne"><div class="lib"><b>Recette journalière moyenne</b></div><span class="num">${fmtF(b.recetteJour)}</span></div>
-    <div class="ligne"><div class="lib"><b>Pièces</b></div><span class="num">${fmtF(b.pieces)}</span></div>
-    <div class="ligne"><div class="lib"><b>Main-d'œuvre</b></div><span class="num">${fmtF(b.mo)}</span></div>
-    <div class="ligne"><div class="lib"><b>Jours ouvrés d'arrêt</b><small>${b.nbPannes} panne${b.nbPannes>1?"s":""} payée${b.nbPannes>1?"s":""}</small></div><span class="num">${b.arret}</span></div>
-    <div class="ligne"><div class="lib"><b>Manque à gagner</b></div><span class="num">${fmtF(b.manque)}</span></div>
-    <div class="ligne"><div class="lib"><b>Dépenses externes</b><small>Carburant, pneus, TVM, assurance…</small></div><span class="num">${fmtF(b.externes)}</span></div>
-    <div class="ligne"><div class="lib"><b>Coût réel</b><small>Réparations + manque + dépenses externes</small></div>
-      <span class="num" style="font-size:18px;font-weight:700;color:var(--minium)">${fmtF(b.coutReel)}</span></div>
-    <div class="ligne"><div class="lib"><b>Net</b></div>
-      <span class="num" style="font-size:18px;font-weight:700;color:${b.net<0?"var(--minium)":"var(--vert)"}">${fmtF(b.net)}</span></div></div>`;
-  h += `<div class="titre-sec">Fiche technique</div><div class="carte">
-    <div class="ligne"><div class="lib"><b>Statut</b>${
-      !c.actif && c.date_sortie ? `<small>Retiré de la flotte le ${dateLongue(c.date_sortie)}</small>` : ""}</div>
-      <span class="tag ${c.actif?"t-vert":"t-gris"}">${c.actif?"en service":"retiré"}</span></div>
-    <div class="ligne"><div class="lib"><b>Marque</b></div><span>${esc(c.modele||"—")}</span></div>
-    <div class="ligne"><div class="lib"><b>Année</b></div><span>${c.annee||"—"}</span></div>
-    <div class="ligne"><div class="lib"><b>Tonnage</b></div><span>${c.tonnage?fmt(c.tonnage)+" t":"—"}</span></div>
-    <div class="ligne"><div class="lib"><b>Châssis</b></div><span>${esc(c.chassis||"—")}</span></div>
-    <div class="ligne"><div class="lib"><b>Kilométrage</b><small>${c.km_maj_le?"Relevé le "+dateCourte(c.km_maj_le):"Jamais relevé"}</small></div>
-      <span class="num">${fmtKm(c.km||0)}</span></div>
-    ${admin() ? `<div class="duo no-print" style="margin-top:9px">
-      <button class="btn sec mini" onclick="formEditerFiche('${id}')">Modifier la fiche</button>
-      <button class="btn sec mini" onclick="formMajKm('${id}')">Relever le km</button></div>
-      ${c.actif
-        ? `<button class="btn danger mini no-print" style="width:100%;margin-top:9px" onclick="formRetirerCamion('${id}')">Retirer de la flotte</button>`
-        : `<button class="btn sec mini no-print" style="width:100%;margin-top:9px" onclick="reintegrerCamion('${id}')">Remettre en service</button>`}` : ""}
-    </div>`;
+  const onglet = etatVue.ongletFiche && etatVue.ongletFiche.id===id ? etatVue.ongletFiche.k : "resume";
+  const pImmo = D.pannes.find(p=>p.camion_id===id && p.immobilise && !p.immob_fin);
+  const ouvertes = D.pannes.filter(p=>p.camion_id===id && ["signalee","affectee","terminee"].includes(p.statut))
+    .sort((a,z)=>String(z.date_signalement||"").localeCompare(String(a.date_signalement||"")));
+  const auGarage = ouvertes.find(p=>p.statut==="affectee");
 
-  /* Coûts du camion : ce que GestFlot ne peut pas deviner. Table à part
-     (sb2_couts_camion) : chauffeurs et garages lisent sb2_camions, ils
-     ne doivent pas voir le prix d'achat. Lecture admin + DG, écriture admin. */
-  const k = coutsCamion(id), prixGasoil = Number(D.prefs.prix_gasoil) || 0;
-  const usureAn = k && Number(k.prix_achat) > 0 && Number(k.duree_ans) > 0 ? k.prix_achat / k.duree_ans : null;
-  h += `<div class="titre-sec">Coûts du camion</div><div class="carte">
-    <div class="ligne"><div class="lib"><b>Prix d'achat</b></div>
-      <span class="num">${k && k.prix_achat!=null ? fmtF(k.prix_achat) : "—"}</span></div>
-    <div class="ligne"><div class="lib"><b>Durée d'utilisation prévue</b>${
-      usureAn!==null ? `<small>Usure : ${fmtF(usureAn)} par an · ${fmtF(usureAn/365)} par jour</small>` : ""}</div>
-      <span>${k && k.duree_ans ? k.duree_ans + " an" + (k.duree_ans>1?"s":"") : "—"}</span></div>
-    <div class="ligne"><div class="lib"><b>Consommation</b>${
-      k && k.conso_l100 && prixGasoil ? `<small>Carburant : ${fmtF(k.conso_l100*prixGasoil/100)} par km · gasoil à ${fmtF(prixGasoil)}</small>` : ""}</div>
-      <span style="white-space:nowrap">${k && k.conso_l100 ? String(Number(k.conso_l100)).replace(".",",") + " L / 100 km" : "—"}</span></div>
-    <div class="ligne"><div class="lib"><b>Km par an</b><small>Estimés, en attendant le GPS</small></div>
-      <span>${k && k.km_an ? fmtKm(k.km_an) : "—"}</span></div>
-    <p class="mt" style="margin-top:9px">Ces chiffres ne touchent ni la caisse ni les rapports clôturés.</p>
-    <div class="duo no-print" style="margin-top:9px">
-      ${admin() ? `<button class="btn sec mini" onclick="formCoutsCamion('${id}')">Modifier les coûts</button>` : ""}
-      <button class="btn sec mini" onclick="voirRentabilite('${id}')">Voir sa rentabilité</button></div>
-    </div>`;
+  /* ── Bandeau : la plaque et l'état du camion, sur tous les onglets ── */
+  let etat = "";
+  if(!c.actif) etat = `<span class="fiche-etat gris">Retiré de la flotte${c.date_sortie ? ` le ${dateLongue(c.date_sortie)}` : ""}</span>`;
+  else if(pImmo){
+    const n = jrs(String(pImmo.immob_debut || pImmo.date_signalement || auj()).slice(0,10), auj());
+    etat = `<span class="fiche-etat">${auGarage ? "Au garage" : "À l'arrêt"} depuis ${n} jour${n>1?"s":""}</span>`;
+  }
+  else if(auGarage) etat = `<span class="fiche-etat">Au garage, le camion roule</span>`;
+  let h = `<section class="heros fiche-tete">
+    <button class="fiche-retour no-print" onclick="ficheRetour()">${ic("chevron","ic ic-g")}Tous les camions</button>
+    <div>${plaque(c.nom, {taille:"grande", garage:!!auGarage})}</div>
+    <p class="fiche-sous">${c.modele ? esc(c.modele) : "Marque non renseignée"}${ch ? `, conduit par ${esc(ch.nom)}` : ", sans chauffeur"}</p>
+    ${etat}
+  </section>
+  <div class="onglets no-print fiche-onglets">${ONGLETS_FICHE.map(([k,l])=>
+    `<button class="${onglet===k?"on":""}" onclick="setVue('ongletFiche',{id:'${id}',k:'${k}'})">${l}</button>`).join("")}</div>`;
 
-  const docs = documentsCamion(c);
-  const vieuxReleve = releveAncien(c);
-  h += `<div class="titre-sec">Documents administratifs & entretien</div><div class="carte">`;
-  if(vieuxReleve) h += `<div class="alerte a-ocre" style="margin-bottom:9px"><div>
-    <b>Relevé kilométrique ancien</b>
-    ${c.km_maj_le ? `Dernier relevé il y a ${jrs(c.km_maj_le, auj())} jours.` : "Aucun relevé enregistré."}
-    Les alertes vidange et pneus ne sont pas fiables tant que le compteur n'est pas remis à jour.
-    </div></div>`;
-  for(const d of docs){
-    const auKm = d.type==="vidange" || d.type==="pneus";
-    const sousLibelle = auKm
-      ? (d.kmDernier!=null ? `Dernier à ${fmtKm(d.kmDernier)} · tous les ${fmtKm(d.intervalle)}` : "Aucun relevé enregistré")
-      : (d.echeance ? "Échéance le "+dateLongue(d.echeance) : "Aucune date renseignée");
-    h += `<div class="ligne"><div class="lib"><b>${esc(d.libelle)}</b>
-      <small>${sousLibelle}</small></div>
-      <div style="display:flex;align-items:center;gap:8px">
-        ${badgeDocument(d) || '<span class="tag t-vert">à jour</span>'}
-        ${admin() && d.type!=="tvm" ? `<button class="btn mini sec no-print" onclick="formRenouveler('${id}','${d.type}')">Renouveler</button>` : ""}
+  /* ── Résumé ── */
+  if(onglet==="resume"){
+    h += `<div class="carte">
+      <h2 class="fiche-h2">Net de la période</h2>
+      <div class="fiche-net${b.net<0?" neg":""}">${b.net<0?"−":""}${fmtF(Math.abs(b.net))}</div>
+      <p class="mt" style="margin-top:6px">Recettes moins réparations, dépenses et manque à gagner, depuis le début du suivi.</p>
+      <div class="fiche-stats">
+        <div><b>${fmtF(b.recetteJour)}</b><span>recette par jour</span></div>
+        <div><b>${b.arret} jour${b.arret>1?"s":""}</b><span>d'arrêt, ${b.nbPannes} panne${b.nbPannes>1?"s":""} payée${b.nbPannes>1?"s":""}</span></div>
       </div></div>`;
-  }
-  h += `<p class="mt" style="margin-top:9px">La TVM se recalcule au 1er janvier ; utilise le bouton 🧾 TVM
-    depuis une dépense pour la déclarer payée. La vidange et les pneus se suivent au kilométrage :
-    relève le compteur régulièrement pour que les alertes restent fiables.</p></div>`;
-
-  /* Historique : pannes ET dépenses rattachées au camion, dans un seul
-     fil, la plus récente en tête. Sans les dépenses, on voyait leur total
-     dans « Dépenses externes » sans pouvoir les retrouver une à une.
-     Une panne s'ouvre ; une dépense se corrige (admin seul). */
-  const ETAT_HISTO = { signalee:"à affecter", affectee:"au garage", terminee:"à régler", payee:"payée" };
-  const fil = [
-    ...D.pannes.filter(p=>p.camion_id===id).map(p=>({ p, date:String(p.date_paiement||p.date_signalement||"").slice(0,10) })),
-    ...D.mouvements.filter(m=>m.camion_id===id && m.sens==="sortie" && m.nature==="externe")
-      .map(m=>({ m, date:String(m.date).slice(0,10) }))
-  ].sort((a,b)=>b.date.localeCompare(a.date));
-  h+=`<div class="titre-sec">Historique</div><div class="carte">`;
-  if(!fil.length) h+=`<div class="vide"><b>Aucune panne ni dépense</b></div>`;
-  else h+=`<p class="mt" style="margin:0 0 4px">Pannes et dépenses du camion, de la plus récente à la plus ancienne.</p>`;
-  for(const x of fil){
-    if(x.p){
-      const p=x.p, r=aLache(p);
-      h+=`<div class="ligne" style="cursor:pointer" onclick="ouvrirPanne('${p.id}')">
-        <div class="lib"><b>${esc(p.piece||p.description||p.type||"panne")}${r?' <span class="tag t-rouge">a lâché</span>':""}</b>
-        <small><span class="tag t-gris">panne</span> ${esc(ETAT_HISTO[p.statut]||p.statut)} · ${esc(nomGarage(p.garage_id))} · ${dateCourte(x.date)}</small></div>
-        <span class="num">${p.statut==="payee"?fmt(coutPanne(p)):"—"}</span></div>`;
-    } else {
-      const m=x.m;
-      h+=`<div class="ligne"${admin()?` style="cursor:pointer" onclick="corrigerDepense('${m.id}')"`:""}>
-        <div class="lib"><b>${esc(m.libelle)}</b>
-        <small><span class="tag t-ocre">dépense</span> ${esc(m.categorie||"externe")} · ${dateCourte(x.date)}</small></div>
-        <span class="num">${fmt(m.montant)}</span></div>`;
+    if(ouvertes.length){
+      h += `<div class="carte" style="padding-bottom:6px"><h2 class="fiche-h2">En ce moment</h2>`;
+      for(const p of ouvertes){
+        const sous = p.statut==="signalee" ? `À affecter, signalée le ${dateCourte(p.date_signalement)}`
+          : p.statut==="affectee" ? `Chez ${esc(nomGarage(p.garage_id))} depuis le ${dateCourte(p.date_affectation||p.date_signalement)}`
+          : "Terminée, à régler";
+        h += `<button class="fiche-ligne" onclick="ouvrirPanne('${p.id}')">${SIGNE[SIGNE_PANNE[p.statut]]}
+          <span class="fiche-ligne-txt"><b>${esc(p.description||p.piece||"Panne")}</b><small>${sous}</small></span>${ic("chevron")}</button>`;
+      }
+      h += `</div>`;
     }
+    const ordre = { echue:0, proche:1, aRenseigner:2, ok:3 };
+    const docs = documentsCamion(c).sort((a,z)=>ordre[a.etat]-ordre[z.etat]);
+    h += `<div class="carte" style="padding-bottom:6px"><h2 class="fiche-h2">Documents et entretien</h2>`;
+    if(releveAncien(c)) h += `<div class="alerte a-ocre" style="margin:10px 0 4px"><div>
+      <b>Relevé kilométrique ancien</b>
+      ${c.km_maj_le ? `Dernier relevé il y a ${jrs(c.km_maj_le, auj())} jours.` : "Aucun relevé enregistré."}
+      Les alertes vidange et pneus ne sont pas fiables tant que le compteur n'est pas remis à jour.</div></div>`;
+    for(const d of docs){
+      const lien = admin() && d.type!=="tvm"
+        ? `<button class="lien no-print" onclick="formRenouveler('${id}','${d.type}')">Renouveler</button>` : "";
+      h += `<div class="fiche-ligne">${SIGNE[SIGNE_DOC[d.etat]]}
+        <span class="fiche-ligne-txt"><b>${esc(d.libelle)}</b><small>${esc(texteDocFiche(d))}</small></span>${lien}</div>`;
+    }
+    h += `<p class="mt" style="margin:8px 0 10px">La TVM se déclare payée avec le bouton TVM d'une dépense. La vidange
+      et les pneus se suivent au kilométrage : relève le compteur à la collecte du vendredi.</p></div>`;
   }
-  h+=`</div>`;
+
+  /* ── Historique : pannes ET dépenses rattachées au camion, dans un seul
+     fil, la plus récente en tête. Une panne s'ouvre ; une dépense se
+     corrige (admin seul). ── */
+  if(onglet==="historique"){
+    const ETAT_HISTO = { signalee:"à affecter", affectee:"au garage", terminee:"à régler", payee:"payée" };
+    const fil = [
+      ...D.pannes.filter(p=>p.camion_id===id).map(p=>({ p, date:String(p.date_paiement||p.date_signalement||"").slice(0,10) })),
+      ...D.mouvements.filter(m=>m.camion_id===id && m.sens==="sortie" && m.nature==="externe")
+        .map(m=>({ m, date:String(m.date).slice(0,10) }))
+    ].sort((a,z)=>z.date.localeCompare(a.date));
+    h+=`<div class="carte">`;
+    if(!fil.length) h+=`<div class="vide"><b>Aucune panne ni dépense</b></div>`;
+    else h+=`<p class="mt" style="margin:0 0 4px">Pannes et dépenses du camion, de la plus récente à la plus ancienne.</p>`;
+    for(const x of fil){
+      if(x.p){
+        const p=x.p, r=aLache(p);
+        h+=`<div class="ligne" style="cursor:pointer" onclick="ouvrirPanne('${p.id}')">
+          <div class="lib"><b>${esc(p.piece||p.description||p.type||"panne")}${r?' <span class="tag t-rouge">a lâché</span>':""}</b>
+          <small><span class="tag t-gris">panne</span> ${esc(ETAT_HISTO[p.statut]||p.statut)}, ${esc(nomGarage(p.garage_id))}, ${dateCourte(x.date)}</small></div>
+          <span class="num">${p.statut==="payee"?fmt(coutPanne(p)):"—"}</span></div>`;
+      } else {
+        const m=x.m;
+        h+=`<div class="ligne"${admin()?` style="cursor:pointer" onclick="corrigerDepense('${m.id}')"`:""}>
+          <div class="lib"><b>${esc(m.libelle)}</b>
+          <small><span class="tag t-ocre">dépense</span> ${esc(m.categorie||"externe")}, ${dateCourte(x.date)}</small></div>
+          <span class="num">${fmt(m.montant)}</span></div>`;
+      }
+    }
+    h+=`</div>`;
+  }
+
+  /* ── Coûts : le Net de la période posé comme une addition, puis le
+     Résultat sur 12 mois (usure comprise), puis ce que coûte le camion. ── */
+  if(onglet==="couts"){
+    const moins = v => `<span class="num moins">− ${fmt(v)}</span>`;
+    h += `<div class="carte calcul">
+      <h2 class="fiche-h2">Net de la période</h2>
+      <p class="mt" style="margin:2px 0 6px">Ce qui reste dans la poche, sans compter l'usure du camion</p>
+      <div class="ligne"><div class="lib"><b>Recettes</b><small>Depuis le début du suivi</small></div><span class="num">${fmt(b.recette)}</span></div>
+      <div class="ligne"><div class="lib"><b>Réparations</b><small>Pièces ${fmt(b.pieces)}, main-d'œuvre ${fmt(b.mo)}</small></div>${moins(b.pieces+b.mo)}</div>
+      <div class="ligne"><div class="lib"><b>Dépenses rattachées</b><small>Carburant, pneus, TVM, assurance…</small></div>${moins(b.externes)}</div>
+      <div class="ligne"><div class="lib"><b>Manque à gagner</b><small>${b.arret} jour${b.arret>1?"s":""} d'arrêt × recette par jour</small></div>${moins(b.manque)}</div>
+      <div class="ligne total"><div class="lib"><b>Total des coûts</b></div>${moins(b.coutReel)}</div>
+      <div class="calcul-total"><b>Net de la période</b><span class="num${b.net<0?" neg":""}">${b.net<0?"−":""}${fmtF(Math.abs(b.net))}</span></div>
+    </div>`;
+    h += `<div class="carte"><h2 class="fiche-h2">Résultat sur 12 mois</h2>
+      <p class="mt" style="margin:2px 0 12px">Ce que le camion rapporte vraiment, une fois son usure payée</p>`;
+    if(D.couts){
+      const {d1, d2} = periodeRentabilite();
+      const r = rentabiliteCamion(id, d1, d2);
+      h += !r.fiable
+        ? `<div class="rt-verdict attente" style="margin-bottom:0"><b class="num">Pas encore calculable</b><span>${r.debutSuivi
+            ? `Il faut un an de recettes. Le résultat s'affichera le ${dateLongue(r.dispoLe)}.`
+            : "Aucune recette n'est enregistrée pour ce camion."}</span></div>`
+        : `<div class="rt-verdict${r.resultat<0?" perte":""}" style="margin-bottom:0"><b class="num">${r.resultat<0?"−":"+"}${fmtF(Math.abs(r.resultat))}</b>
+            <span>${r.complete ? "Sur les 12 derniers mois." : "Calcul sans l'usure : complète ses coûts."}</span></div>`;
+    }
+    h += `<button class="btn sec no-print" style="margin-top:12px" onclick="voirRentabilite('${id}')">Voir la rentabilité</button></div>`;
+
+    /* Ce que GestFlot ne peut pas deviner. Table à part (sb2_couts_camion) :
+       chauffeurs et garages lisent sb2_camions, ils ne doivent pas voir le
+       prix d'achat. Lecture admin + DG, écriture admin. */
+    const k = coutsCamion(id), prixGasoil = Number(D.prefs.prix_gasoil) || 0;
+    const usureAn = k && Number(k.prix_achat) > 0 && Number(k.duree_ans) > 0 ? k.prix_achat / k.duree_ans : null;
+    h += `<div class="carte"><h2 class="fiche-h2" style="margin-bottom:4px">Ce que coûte le camion</h2>
+      <div class="ligne"><div class="lib"><b>Prix d'achat</b></div>
+        <span class="num">${k && k.prix_achat!=null ? fmtF(k.prix_achat) : "—"}</span></div>
+      <div class="ligne"><div class="lib"><b>Durée d'utilisation</b>${
+        usureAn!==null ? `<small>Usure : ${fmtF(usureAn)} par an, ${fmtF(usureAn/365)} par jour</small>` : ""}</div>
+        <span>${k && k.duree_ans ? k.duree_ans + " an" + (k.duree_ans>1?"s":"") : "—"}</span></div>
+      <div class="ligne"><div class="lib"><b>Consommation</b>${
+        k && k.conso_l100 && prixGasoil ? `<small>Carburant : ${fmtF(k.conso_l100*prixGasoil/100)} par km, gasoil à ${fmtF(prixGasoil)}</small>` : ""}</div>
+        <span style="white-space:nowrap">${k && k.conso_l100 ? String(Number(k.conso_l100)).replace(".",",") + " L / 100 km" : "—"}</span></div>
+      <div class="ligne"><div class="lib"><b>Km par an</b><small>Estimés, en attendant le GPS</small></div>
+        <span>${k && k.km_an ? fmtKm(k.km_an) : "—"}</span></div>
+      <p class="mt" style="margin-top:9px">Ces chiffres ne touchent ni la caisse ni les rapports clôturés.</p>
+      ${admin() ? `<button class="btn sec no-print" style="margin-top:10px" onclick="formCoutsCamion('${id}')">Modifier les coûts</button>` : ""}
+    </div>`;
+  }
+
+  /* ── Fiche technique ── */
+  if(onglet==="fiche"){
+    h += `<div class="carte"><h2 class="fiche-h2" style="margin-bottom:4px">Fiche technique</h2>
+      <div class="ligne"><div class="lib"><b>Statut</b>${
+        !c.actif && c.date_sortie ? `<small>Retiré de la flotte le ${dateLongue(c.date_sortie)}</small>` : ""}</div>
+        <span>${c.actif ? "Dans la flotte" : "Retiré"}</span></div>
+      <div class="ligne"><div class="lib"><b>Marque</b></div><span>${esc(c.modele||"—")}</span></div>
+      <div class="ligne"><div class="lib"><b>Année</b></div><span>${c.annee||"—"}</span></div>
+      <div class="ligne"><div class="lib"><b>Tonnage</b></div><span>${c.tonnage?fmt(c.tonnage)+" t":"—"}</span></div>
+      <div class="ligne"><div class="lib"><b>Châssis</b></div><span>${esc(c.chassis||"—")}</span></div>
+      <div class="ligne"><div class="lib"><b>Kilométrage</b><small>${c.km_maj_le?"Relevé le "+dateCourte(c.km_maj_le):"Jamais relevé"}</small></div>
+        <span class="num">${fmtKm(c.km||0)}</span></div>
+      ${admin() ? `<div class="duo no-print" style="margin-top:10px">
+        <button class="btn sec" onclick="formEditerFiche('${id}')">Modifier la fiche</button>
+        <button class="btn sec" onclick="formMajKm('${id}')">Relever le km</button></div>
+        ${c.actif ? "" : `<button class="btn sec no-print" style="margin-top:10px" onclick="reintegrerCamion('${id}')">Remettre en service</button>`}` : ""}
+    </div>
+    ${admin() && c.actif ? `<button class="lien-danger no-print" onclick="formRetirerCamion('${id}')">${ic("supprimer")}Retirer de la flotte</button>` : ""}`;
+  }
   return h;
 }
 
@@ -3747,7 +3858,7 @@ function vRapports(){
     h+=`<div class="titre-sec">Quels camions nourrissent, lesquels mangent</div>
       <div class="carte"><div class="scroll-x scroll-fixe"><table class="tab-fixe"><thead><tr>
       <th>Camion</th><th class="n">Recette</th><th class="n">Pièces</th><th class="n">MO</th>
-      <th class="n">Autres</th><th class="n">Pannes</th><th class="n">Arrêt</th><th class="n">Manque</th><th class="n">Net</th></tr></thead><tbody>`;
+      <th class="n">Autres</th><th class="n">Pannes</th><th class="n">Arrêt</th><th class="n">Manque</th><th class="n">Net de la période</th></tr></thead><tbody>`;
     /* « Autres » : les dépenses externes rattachées au camion (carburant,
        pneus, TVM…). Elles étaient déjà dans le net ; sans la colonne, le
        net ne s'additionnait pas sous les yeux du lecteur.
@@ -4758,31 +4869,30 @@ function rendreGarage(){
         ? `<p class="mt" style="margin-top:-5px">Certaines interventions ne sont pas encore chiffrées par la direction : elles ne figurent pas dans ce total.</p>`
         : ""}`;
 
-    h += `<div class="titre-sec">Vos réparations terminées</div><div class="carte">`;
+    /* Une case par réparation terminée. Le bouton « J'ai reçu le paiement »
+       n'existe que tant que la direction n'a pas enregistré le paiement :
+       sur une réparation payée, il ne voudrait plus rien dire. */
+    h += `<div class="titre-sec">Vos réparations terminées</div>`;
     for(const p of finies){
       /* Les montants sont fixés par la direction. Tant qu'elle ne les a
          pas saisis, on l'écrit clairement plutôt que d'afficher 0 F,
          qui laisserait croire à une intervention gratuite. */
       const mo = Number(p.cout_mo)||0, pi = Number(p.cout_pieces)||0;
-      const chiffre = mo+pi > 0;
-      h += `<div class="ligne">
-      <div class="lib">${plaque(camionG(p.camion_id))}
-        <small>${esc(p.piece || p.description || "Réparation")} · ${dateCourte(p.date_fin_travaux || p.date_paiement)}</small>
-        <small>${chiffre
-          ? `Main-d'œuvre ${fmt(mo)} · pièces ${fmt(pi)}`
-          : "Montant pas encore fixé par la direction"}</small></div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
-        ${chiffre?`<span class="num" style="font-weight:700;white-space:nowrap">${fmtF(mo+pi)}</span>`:""}
-        <span class="tag ${p.statut==="payee"?"t-vert":"t-ocre"}" style="white-space:nowrap">${
-          p.statut==="payee" ? "payée" : "en instance"}</span>
-        <label class="pointe-paye no-print">
-          <input type="checkbox" ${p.paiement_confirme_garage?"checked":""}
-            onchange="pointerPaiement('${p.id}', this)">
-          <span>J'ai été payé</span></label>
-        <button class="btn mini sec no-print" onclick="ouvrirDiscussion('${p.id}','garage')">Discussion</button>
-      </div></div>`;
+      const chiffre = mo+pi > 0, payee = p.statut==="payee", recu = !!p.paiement_confirme_garage;
+      h += `<div class="carte">
+        <div class="gar-rep-tete">${plaque(camionG(p.camion_id))}
+          <span class="tag ${payee?"t-vert":"t-ocre"}">${payee ? "payée" : "en attente de paiement"}</span></div>
+        <p class="gar-rep-quoi">${esc(p.piece || p.description || "Réparation")}</p>
+        <p class="mt">${payee && p.date_paiement ? `Payée le ${dateCourte(p.date_paiement)}`
+          : `Terminée le ${dateCourte(p.date_fin_travaux || p.date_paiement)}`}</p>
+        <div class="gar-rep-montant"><span>${chiffre ? `Main-d'œuvre ${fmt(mo)}, pièces ${fmt(pi)}`
+          : "Montant pas encore fixé par la direction"}</span>${chiffre ? `<b class="num">${fmtF(mo+pi)}</b>` : ""}</div>
+        ${payee ? "" : `<button class="btn${recu?" sec":""} no-print" style="margin-top:12px;width:100%" aria-pressed="${recu}"
+            onclick="pointerPaiement('${p.id}', this)">${recu ? ic("coche")+"Paiement reçu, la direction est prévenue" : "J'ai reçu le paiement"}</button>
+          ${recu ? `<p class="mt no-print" style="text-align:center;margin-top:6px">Touchez à nouveau pour annuler si c'était une erreur.</p>` : ""}`}
+        <button class="btn-discret no-print" onclick="ouvrirDiscussion('${p.id}','garage')">${ic("message")}Discussion</button>
+      </div>`;
     }
-    h += `</div>`;
   }
 
   h += `<button class="btn sec" style="width:100%;margin-top:16px" onclick="recharger()">Actualiser</button>
@@ -4796,20 +4906,18 @@ function rendreGarage(){
    déclenchée par la direction seule. C'est un signal, que la direction
    voit et vérifie. Le garage n'a aucun droit d'écriture sur sb2_pannes ;
    il appelle une fonction SQL qui ne sait toucher qu'à cette case. */
-window.pointerPaiement = async (panneId, boite) => {
-  const avant = !boite.checked;          /* pour revenir en arrière si ça rate */
-  boite.disabled = true;
+window.pointerPaiement = async (panneId, bouton) => {
+  const p = G.pannes.find(x=>x.id===panneId); if(!p) return;
+  const voulu = !p.paiement_confirme_garage;
+  bouton.disabled = true;
   const { error } = await sb.rpc("sb2_garage_confirme_paiement",
-    { p_panne: panneId, p_confirme: boite.checked });
-  boite.disabled = false;
-  if(error){
-    boite.checked = avant;               /* l'écran ne doit jamais mentir */
-    return toast("Impossible d'enregistrer : " + error.message);
-  }
-  const p = G.pannes.find(x=>x.id===panneId);
-  if(p) p.paiement_confirme_garage = boite.checked;
-  toast(boite.checked ? "Paiement pointé. La direction le verra."
-                      : "Pointage retiré.");
+    { p_panne: panneId, p_confirme: voulu });
+  bouton.disabled = false;
+  /* En cas d'échec, l'écran reste tel quel : il ne doit jamais mentir. */
+  if(error) return toast("Impossible d'enregistrer : " + error.message);
+  p.paiement_confirme_garage = voulu;
+  rendreGarage();
+  toast(voulu ? "Paiement signalé. La direction le verra." : "Signalement retiré.");
 };
 
 /* Les médias sont privés : on demande une adresse signée, valable une heure. */
